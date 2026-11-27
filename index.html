@@ -113,6 +113,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Events</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./room-hire.html"> 
+<span class="menu-text">Room Hire</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./history.html"> 
 <span class="menu-text">History</span></a>
   </li>  
@@ -174,6 +178,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Calendar and events</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./room-hire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Room Hire</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -218,134 +228,13 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="upcoming-events">Upcoming events</h2>
 <div id="upcoming-events">
 <p class="upcoming-fallback">
-Loading club nights…
+Loading upcoming events…
 </p>
 </div>
 <p><a href="./events.html">Full calendar</a></p>
 </section>
 </div>
-<script>
-function pad(n) {
-  return String(n).padStart(2, "0");
-}
-
-function ymd(d) {
-  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-}
-
-function secondAndFourthWednesdays(fromYear, toYear) {
-  const meetings = [];
-  for (let year = fromYear; year <= toYear; year++) {
-    for (let month = 0; month < 12; month++) {
-      const wednesdays = [];
-      const day = new Date(year, month, 1);
-      while (day.getMonth() === month) {
-        if (day.getDay() === 3) {
-          wednesdays.push(new Date(day.getFullYear(), day.getMonth(), day.getDate()));
-        }
-        day.setDate(day.getDate() + 1);
-      }
-      [1, 3].forEach(function (index) {
-        if (!wednesdays[index]) return;
-        const date = ymd(wednesdays[index]);
-        meetings.push({
-          title: "Amateur Radio Club meeting",
-          start: date + "T19:00:00",
-          end: date + "T21:00:00",
-          place: "JPCC"
-        });
-      });
-    }
-  }
-  return meetings;
-}
-
-function parseStart(value) {
-  if (!value) return null;
-  const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
-  if (!m) return null;
-  return new Date(
-    Number(m[1]),
-    Number(m[2]) - 1,
-    Number(m[3]),
-    Number(m[4] || 0),
-    Number(m[5] || 0)
-  );
-}
-
-function formatTime(d) {
-  let h = d.getHours();
-  const min = d.getMinutes();
-  const ampm = h >= 12 ? "pm" : "am";
-  h = h % 12;
-  if (h === 0) h = 12;
-  return min ? h + ":" + pad(min) + " " + ampm : h + ":00 " + ampm;
-}
-
-function renderUpcoming(events) {
-  const root = document.getElementById("upcoming-events");
-  if (!root) return;
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  const upcoming = events
-    .map(function (ev) {
-      const start = parseStart(ev.start);
-      return start ? Object.assign({}, ev, { startDate: start }) : null;
-    })
-    .filter(function (ev) { return ev && ev.startDate >= now; })
-    .sort(function (a, b) { return a.startDate - b.startDate; })
-    .slice(0, 6);
-
-  if (!upcoming.length) {
-    root.innerHTML = "<p>No upcoming events listed.</p>";
-    return;
-  }
-
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  root.innerHTML = upcoming.map(function (ev) {
-    const d = ev.startDate;
-    const mon = months[d.getMonth()].toUpperCase();
-    const dayNum = d.getDate();
-    const weekday = days[d.getDay()];
-    const timed = String(ev.start).indexOf("T") !== -1;
-    const when = timed ? formatTime(d) + " ACST" : "All day";
-    const place = ev.place || (ev.extendedProps && ev.extendedProps.place) || "";
-    return (
-      '<article class="upcoming-item">' +
-        '<div class="upcoming-date">' +
-          '<span class="upcoming-mon">' + mon + "</span>" +
-          '<span class="upcoming-day">' + dayNum + "</span>" +
-        "</div>" +
-        '<div class="upcoming-body">' +
-          '<div class="upcoming-when">' + when + "</div>" +
-          '<div class="upcoming-weekday">' + weekday + "</div>" +
-          '<div class="upcoming-title">' + ev.title + "</div>" +
-          (place ? '<div class="upcoming-place">' + place + "</div>" : "") +
-        "</div>" +
-      "</article>"
-    );
-  }).join("");
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  const recurring = secondAndFourthWednesdays(2026, 2035);
-  fetch("events.json")
-    .then(function (response) { return response.ok ? response.json() : []; })
-    .then(function (extra) {
-      const extras = (Array.isArray(extra) ? extra : []).map(function (ev) {
-        return {
-          title: ev.title || "Club event",
-          start: ev.start,
-          end: ev.end,
-          place: ev.extendedProps && ev.extendedProps.place
-        };
-      });
-      renderUpcoming(recurring.concat(extras));
-    })
-    .catch(function () { renderUpcoming(recurring); });
-});
-</script>
+<script defer="" data-jpcc-events="" src="assets/js/jpcc-events.js"></script>
 
 
 

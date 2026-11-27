@@ -278,7 +278,13 @@
       eventTimeFormat: { hour: "numeric", minute: "2-digit", meridiem: "short" },
       events: function (range, success, failure) {
         loadData().then(data => {
-          success(publicEventsForRange(data, range.startStr.slice(0, 10), range.endStr.slice(0, 10)));
+          const events = publicEventsForRange(data, range.startStr.slice(0, 10), range.endStr.slice(0, 10));
+          success(events.map(event => {
+            const club = event.extendedProps.clubName;
+            const title = club && !event.title.toLowerCase().includes(club.toLowerCase())
+              ? club + " — " + event.title : event.title;
+            return Object.assign({}, event, { title });
+          }));
         }).catch(error => {
           renderError(element, error);
           failure(error);
@@ -350,6 +356,8 @@
           link.rel = "noopener noreferrer";
           link.setAttribute("aria-label", "View " + (photo.alt || hall.name + " photograph") + " full size");
           const picture = make("img", "room-hire-photo-thumb");
+          picture.width = 125;
+          picture.height = 90;
           picture.src = url;
           picture.alt = photo.alt || hall.name + " photograph";
           picture.loading = "lazy";

@@ -8,13 +8,12 @@ jpcc:
   name: 8 Ball Association
   events:
     - id: club-meeting
-      title: 8 Ball Association meeting
-      frequency: monthly
-      weekday: mon
-      weeks: [1, 2, 3, 4]
+      title: Meeting
+      frequency: weekly
+      weekdays: [mon]
       startDate: '2026-01-01'
       startTime: '18:30'
-      # endTime is deliberately unspecified: the supplied page only says 7 pm.
+      # endTime is unspecified until the club confirms its finishing time.
       # Add e.g. endTime: '21:00' once the club confirms its finishing time.
       # Set roomId to room-1 or room-2 ONLY when the room is confirmed.
       location: JPCC

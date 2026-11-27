@@ -8,7 +8,7 @@ jpcc:
   name: Social Garden Group
   events:
     - id: club-meeting
-      title: Social Garden Group meeting
+      title: Meeting
       frequency: monthly
       weekday: fri
       weeks: [1 ]

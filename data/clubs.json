@@ -6,14 +6,10 @@
     "events": [
       {
         "id": "club-meeting",
-        "title": "8 Ball Association meeting",
-        "frequency": "monthly",
-        "weekday": "mon",
-        "weeks": [
-          1,
-          2,
-          3,
-          4
+        "title": "Meeting",
+        "frequency": "weekly",
+        "weekdays": [
+          "mon"
         ],
         "startDate": "2026-01-01",
         "startTime": "18:30",
@@ -28,7 +24,36 @@
     "id": "murray-bridge-christadelphians",
     "name": "Murray Bridge Christadelphians",
     "page": "clubs/Murray-Bridge-Christadelphians.qmd",
-    "events": []
+    "events": [
+      {
+        "id": "thursday-meeting",
+        "title": "Meeting",
+        "frequency": "weekly",
+        "weekdays": [
+          "thu"
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "19:30",
+        "location": "JPCC",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "murray-bridge-christadelphians"
+      },
+      {
+        "id": "sunday-meeting",
+        "title": "Meeting",
+        "frequency": "weekly",
+        "weekdays": [
+          "sun"
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "08:00",
+        "location": "JPCC",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "murray-bridge-christadelphians"
+      }
+    ]
   },
   {
     "id": "socgar",
@@ -37,7 +62,7 @@
     "events": [
       {
         "id": "club-meeting",
-        "title": "Social Garden Group meeting",
+        "title": "Meeting",
         "frequency": "monthly",
         "weekday": "fri",
         "weeks": [

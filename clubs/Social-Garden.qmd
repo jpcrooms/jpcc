@@ -1,0 +1,40 @@
+---
+title: "Social Garden Group"
+subtitle: "Come and join us!"
+toc: false
+listing-order: 3
+jpcc:
+  id: socgar
+  name: Social Garden Group
+  events:
+    - id: club-meeting
+      title: Social Garden Group meeting
+      frequency: monthly
+      weekday: fri
+      weeks: [1 ]
+      startDate: '2026-01-01'
+      startTime: '09:00'
+      # endTime is deliberately unspecified: the supplied page only says 7 pm.
+      # Add e.g. endTime: '21:00' once the club confirms its finishing time.
+      # Set roomId to room-1 or room-2 ONLY when the room is confirmed.
+      location: JPCC
+      # skipDates: ['2026-12-23']
+---
+
+Everyone is welcome to come who has an interest in gardening.
+
+Visitors can attend a couple of meetings without joining straight away.
+
+If you decide you want to become a member, its $15 for the year and an entry fee of $3 per meeting.
+
+Its a great way to meet new people! And - Happy gardening!
+
+For more info, phone Julie on 0401 839 459 email: julie99.colman@gmail.com
+
+## Upcoming club events
+
+<div data-club-events="socgar"></div>
+
+```{=html}
+<script defer data-jpcc-events src="../assets/js/jpcc-events.js"></script>
+```

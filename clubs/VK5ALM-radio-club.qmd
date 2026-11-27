@@ -9,7 +9,7 @@ jpcc:
   name: Lower Murray Radio Club
   events:
     - id: club-meeting
-      title: Lower Murray Radio Club meeting
+      title: Radio Club meeting
       frequency: monthly
       weekday: wed
       weeks: [2, 4]

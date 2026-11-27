@@ -31,13 +31,35 @@
     "events": []
   },
   {
+    "id": "socgar",
+    "name": "Social Garden Group",
+    "page": "clubs/Social-Garden.qmd",
+    "events": [
+      {
+        "id": "club-meeting",
+        "title": "Social Garden Group meeting",
+        "frequency": "monthly",
+        "weekday": "fri",
+        "weeks": [
+          1
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "09:00",
+        "location": "JPCC",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "socgar"
+      }
+    ]
+  },
+  {
     "id": "vk5alm",
     "name": "Lower Murray Radio Club",
     "page": "clubs/VK5ALM-radio-club.qmd",
     "events": [
       {
         "id": "club-meeting",
-        "title": "Lower Murray Radio Club meeting",
+        "title": "Radio Club meeting",
         "frequency": "monthly",
         "weekday": "wed",
         "weeks": [

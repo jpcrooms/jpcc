@@ -1,0 +1,40 @@
+---
+title: "8 Ball Association meeting times"
+subtitle: "All are welcome!"
+toc: false
+listing-order: 3
+jpcc:
+  id: 8ball
+  name: 8 Ball Association
+  events:
+    - id: club-meeting
+      title: 8 Ball Association meeting
+      frequency: monthly
+      weekday: mon
+      weeks: [1, 2, 3, 4]
+      startDate: '2026-01-01'
+      startTime: '18:30'
+      # endTime is deliberately unspecified: the supplied page only says 7 pm.
+      # Add e.g. endTime: '21:00' once the club confirms its finishing time.
+      # Set roomId to room-1 or room-2 ONLY when the room is confirmed.
+      location: JPCC
+      # skipDates: ['2026-12-23']
+---
+
+Join in with the Murray Bridge 8 Ball Association.
+
+Why should people join the Murray Bridge 8 Ball Association?
+
+Its a good night out. Get a few mates together, get a team, its a good/social night out.
+
+For more info, phone Steve on 0417 603 169
+
+email: Secretary MB8Ball@gmail.com
+
+## Upcoming club events
+
+<div data-club-events="8ball"></div>
+
+```{=html}
+<script defer data-jpcc-events src="../assets/js/jpcc-events.js"></script>
+```

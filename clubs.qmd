@@ -1,11 +1,15 @@
 ---
 title: "Clubs"
+listing:
+  id: club-list
+  contents: "clubs/**/*.qmd"
+  template: templates/_club-list.ejs.md
 ---
 
 ## Current clubs
 
-- [Lower Murray Radio Club — VK5ALM](clubs/VK5ALM-radio-club.qmd)
-- [Murray Bridge Christadelphians](clubs/Murray-Bridge-Christadelphians.qmd)
+::: {#club-list}
+:::
 
 ## Former clubs
 

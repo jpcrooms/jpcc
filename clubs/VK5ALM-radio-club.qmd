@@ -2,6 +2,8 @@
 title: "Radio Club meeting times, all are welcome!"
 subtitle: "Lower Murray Radio Club — VK5ALM"
 toc: false
+listing-title: "Lower Murray Radio Club — VK5ALM"
+listing-order: 1
 jpcc:
   id: vk5alm
   name: Lower Murray Radio Club
@@ -16,7 +18,7 @@ jpcc:
       # endTime is deliberately unspecified: the supplied page only says 7 pm.
       # Add e.g. endTime: '21:00' once the club confirms its finishing time.
       # Set roomId to room-1 or room-2 ONLY when the room is confirmed.
-      location: Johnstone Park Combined Clubrooms
+      location: JPCC
       # skipDates: ['2026-12-23']
 ---
 

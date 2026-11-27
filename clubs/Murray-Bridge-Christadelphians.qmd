@@ -2,6 +2,7 @@
 title: "Murray Bridge Christadelphians"
 subtitle: ""
 toc: false
+listing-order: 2
 jpcc:
   id: murray-bridge-christadelphians
   name: Murray Bridge Christadelphians

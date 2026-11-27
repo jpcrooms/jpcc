@@ -1,5 +1,30 @@
 [
   {
+    "id": "8ball",
+    "name": "8 Ball Association",
+    "page": "clubs/8-Ball.qmd",
+    "events": [
+      {
+        "id": "club-meeting",
+        "title": "8 Ball Association meeting",
+        "frequency": "monthly",
+        "weekday": "mon",
+        "weeks": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "18:30",
+        "location": "JPCC",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "8ball"
+      }
+    ]
+  },
+  {
     "id": "murray-bridge-christadelphians",
     "name": "Murray Bridge Christadelphians",
     "page": "clubs/Murray-Bridge-Christadelphians.qmd",
@@ -21,7 +46,7 @@
         ],
         "startDate": "2026-01-01",
         "startTime": "19:00",
-        "location": "Johnstone Park Combined Clubrooms",
+        "location": "JPCC",
         "skipDates": [],
         "interval": 1,
         "clubId": "vk5alm"

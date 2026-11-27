@@ -31,6 +31,13 @@ read Quarto YAML front matter from a `.qmd` source file.
 
 ## Add a recurring event to any club
 
+The Clubs page automatically lists `.qmd` pages in `clubs/` (including subfolders)
+as plain bullet links after `quarto render`. No edit to `clubs.qmd` is needed.
+Link text uses `jpcc.name`, falling back to the page's `title`. Optional top-level
+`listing-title` overrides the link text; `listing-order` places a club before
+unranked clubs. These preserve the existing names and order, with new clubs
+appended alphabetically.
+
 Put this in the club page's YAML front matter (between its `---` markers):
 
 ```yaml

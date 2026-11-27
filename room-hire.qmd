@@ -17,6 +17,7 @@ The clubrooms at **12 Thomas Street, Murray Bridge SA 5253** are available for h
     <div class="room-hire-photos" data-hall-photos="large" aria-label="Large Hall photographs">
       <p class="room-hire-photo-empty">Photographs of the Large Hall will be added here.</p>
     </div>
+    <p><a href="large-hall-calendar.qmd">View Large Hall calendar</a></p>
     <a class="room-hire-select" href="#jpcc-room-hire-form" data-select-hall="Large Hall">Select Large Hall for enquiry</a>
   </section>
   <section class="room-hire-option">
@@ -26,6 +27,7 @@ The clubrooms at **12 Thomas Street, Murray Bridge SA 5253** are available for h
     <div class="room-hire-photos" data-hall-photos="small" aria-label="Small Hall photographs">
       <p class="room-hire-photo-empty">Photographs of the Small Hall will be added here.</p>
     </div>
+    <p><a href="small-hall-calendar.qmd">View Small Hall calendar</a></p>
     <a class="room-hire-select" href="#jpcc-room-hire-form" data-select-hall="Small Hall">Select Small Hall for enquiry</a>
   </section>
 </div>

@@ -182,11 +182,18 @@ separate from `events.json`. An eventual manual booking record could be:
 ```
 
 The shared JavaScript already provides `roomOccupancyForRange()` and
-`findRoomConflicts()` for the **next** room-availability page. Bookings with
+`findRoomConflicts()` for room-availability calculations. Bookings with
 `status: "cancelled"` are ignored. Rooms may be occupied at the same time,
 but a single room cannot safely have overlapping confirmed reservations.
-**The public enquiry form exists**, but an approval workflow, live double-booking
-prevention and the separate room-availability calendar are not implemented yet. A GitHub Pages website alone
+The Room Hire page links to separate Large Hall and Small Hall calendars beside
+the photos. Each shows meetings assigned to that hall and confirmed hires;
+private hires display as "Private hire". Add `roomId: room-1` (Large Hall) or
+`roomId: room-2` (Small Hall) and a quoted `endTime` to each club event rule,
+then render and publish. Assign rooms per event so a club can use different halls
+for different meetings. Unassigned meetings are not shown on either room calendar.
+
+**The public enquiry form exists**, but an approval workflow and live double-booking
+prevention are not implemented yet. A GitHub Pages website alone
 cannot safely accept or lock live reservation requests. Avoid publishing
 names, phone numbers, or other private booking details in public JSON.
 

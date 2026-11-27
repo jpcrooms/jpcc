@@ -168,6 +168,20 @@
     return conflicts;
   }
 
+  function roomCalendarEventsForRange(data, first, lastExclusive, roomId) {
+    // Only confirmed hires belong on the public room calendar. Do not pass
+    // private booking fields or descriptions to FullCalendar.
+    const bookings = (data.bookings || [])
+      .filter(b => b && (!b.status || b.status === "confirmed"))
+      .map((b, i) => ({
+        id: b.id || "booking:" + i, title: "Private hire",
+        roomId: b.roomId, start: b.start, end: b.end, status: "confirmed"
+      }));
+    return roomOccupancyForRange(Object.assign({}, data, { bookings }), first, lastExclusive)
+      .filter(event => event.roomId === roomId &&
+        (event.end.length === 10 ? event.end > first : event.end > first + "T00:00:00"));
+  }
+
   function todayInAdelaide() {
     const parts = new Intl.DateTimeFormat("en-AU", {
       timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit"
@@ -266,6 +280,7 @@
       renderError(element, new Error("FullCalendar library missing"));
       return;
     }
+    const roomId = element.getAttribute("data-room-id");
     const calendar = new root.FullCalendar.Calendar(element, {
       initialView: "listMonth",
       // FullCalendar v6 uses UTC-coercion for named zones without a timezone plugin.
@@ -278,7 +293,16 @@
       eventTimeFormat: { hour: "numeric", minute: "2-digit", meridiem: "short" },
       events: function (range, success, failure) {
         loadData().then(data => {
-          success(publicEventsForRange(data, range.startStr.slice(0, 10), range.endStr.slice(0, 10)));
+          const first = range.startStr.slice(0, 10), last = range.endStr.slice(0, 10);
+          const events = roomId
+            ? roomCalendarEventsForRange(data, first, last, roomId)
+            : publicEventsForRange(data, first, last);
+          success(events.map(event => {
+            const club = (event.extendedProps || {}).clubName;
+            const title = club && !event.title.toLowerCase().includes(club.toLowerCase())
+              ? club + " — " + event.title : event.title;
+            return Object.assign({}, event, { title });
+          }));
         }).catch(error => {
           renderError(element, error);
           failure(error);
@@ -350,6 +374,8 @@
           link.rel = "noopener noreferrer";
           link.setAttribute("aria-label", "View " + (photo.alt || hall.name + " photograph") + " full size");
           const picture = make("img", "room-hire-photo-thumb");
+          picture.width = 125;
+          picture.height = 90;
           picture.src = url;
           picture.alt = photo.alt || hall.name + " photograph";
           picture.loading = "lazy";
@@ -504,7 +530,7 @@
 
   const api = {
     addDays, nthWeekday, expandRecurring, normalizeOneOff, publicEventsForRange,
-    roomOccupancyForRange, findRoomConflicts, formatTime, todayInAdelaide, loadData,
+    roomOccupancyForRange, roomCalendarEventsForRange, findRoomConflicts, formatTime, todayInAdelaide, loadData,
     initRoomHireForm, initRoomHirePhotos, postRoomHireForm, formspreeErrorMessage
   };
   root.JPCCEvents = api;

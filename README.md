@@ -375,9 +375,14 @@ One-time GitHub setup:
 
 The research job has read-only repository access and uses the personal token for Copilot requests. Copilot may read files and
 browse the approved news sources, but cannot write files or execute commands.
-Its JSON response is checked by `scripts/build-mb-news.py`: 1–12 articles,
+Its JSON response is checked by `scripts/build-mb-news.py`: 4–12 articles across at least two source websites and two sections,
 publication dates within 30 days, approved HTTPS source URLs, duplicate detection,
 summary length and exact evidence excerpts found in independently fetched HTML.
+Each article also needs a verified excerpt containing Murray Bridge to support
+its local connection. Copilot must check every configured source and report
+access problems; the validation step logs these source reports. Thin digests
+and generic regional stories cannot replace the page. The prompt targets 6–12
+stories but never permits invented articles to fill a quota.
 All checks must pass before a candidate page is uploaded for publication.
 Generation writes only to the runner temporary directory, leaving the checked-out
 page untouched. Copilot failures (including exhausted allowance) and invalid

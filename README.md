@@ -359,11 +359,13 @@ Scheduled jobs run from the default branch and GitHub may delay their start.
 One-time GitHub setup:
 
 1. Commit and push the workflow, prompt, builder and tests to the default branch.
-2. The workflow uses GitHub's automatic `GITHUB_TOKEN` with
-   `copilot-requests: write`; no personal token or repository secret is needed.
-   For a personally owned repository, usage draws on the owner's Copilot seat.
-   For an organization-owned repository, enable **Allow use of Copilot CLI
-   billed to the organization**; usage is metered to the organization.
+2. Create a **fine-grained personal access token** owned by your personal
+   GitHub account (not the organization), with the **Copilot Requests** account
+   permission. Classic PATs are not supported. Store it in repository
+   **Settings → Secrets and variables → Actions → New repository secret** as
+   `COPILOT_PAT`. The workflow passes it as `COPILOT_GITHUB_TOKEN`; Copilot usage
+   draws on that user's entitlement. No repository write permission is needed
+   on this PAT. Never paste the token into chat or commit it to source.
 3. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
 4. Allow the Actions bot to push generated updates to the default branch. Branch
    protection/rulesets must permit this workflow's commits. Ensure the
@@ -371,7 +373,7 @@ One-time GitHub setup:
    required manual approval if fully automatic publication is desired.
 5. Run the workflow manually once and check both jobs and the published news page.
 
-The research job has read-only repository access plus permission to make Copilot requests. Copilot may read files and
+The research job has read-only repository access and uses the personal token for Copilot requests. Copilot may read files and
 browse the approved news sources, but cannot write files or execute commands.
 Its JSON response is checked by `scripts/build-mb-news.py`: 1–12 articles,
 publication dates within 30 days, approved HTTPS source URLs, duplicate detection,

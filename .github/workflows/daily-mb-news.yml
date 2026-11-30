@@ -19,7 +19,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      copilot-requests: write
     outputs:
       ready: ${{ steps.validate.outcome == 'success' && steps.research.outcome == 'success' }}
     steps:
@@ -38,8 +37,12 @@ jobs:
         id: research
         continue-on-error: true
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
         run: |
+          if [ -z "$COPILOT_GITHUB_TOKEN" ]; then
+            echo '::error::Missing COPILOT_PAT repository secret. Add a personal fine-grained token with Copilot Requests permission.'
+            exit 1
+          fi
           prompt="Today is $(date -u +%F) UTC. $(cat .github/prompts/daily-mb-news.txt)"
           copilot -p "$prompt" -s --no-ask-user \
             --allow-tool=read \

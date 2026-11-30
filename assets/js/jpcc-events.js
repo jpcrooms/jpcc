@@ -168,6 +168,20 @@
     return conflicts;
   }
 
+  function roomCalendarEventsForRange(data, first, lastExclusive, roomId) {
+    // Only confirmed hires belong on the public room calendar. Do not pass
+    // private booking fields or descriptions to FullCalendar.
+    const bookings = (data.bookings || [])
+      .filter(b => b && (!b.status || b.status === "confirmed"))
+      .map((b, i) => ({
+        id: b.id || "booking:" + i, title: "Private hire",
+        roomId: b.roomId, start: b.start, end: b.end, status: "confirmed"
+      }));
+    return roomOccupancyForRange(Object.assign({}, data, { bookings }), first, lastExclusive)
+      .filter(event => event.roomId === roomId &&
+        (event.end.length === 10 ? event.end > first : event.end > first + "T00:00:00"));
+  }
+
   function todayInAdelaide() {
     const parts = new Intl.DateTimeFormat("en-AU", {
       timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit"
@@ -176,12 +190,12 @@
     return values.year + "-" + values.month + "-" + values.day;
   }
 
-  function formatTime(iso) {
+  function formatTime(iso, includeZone = true) {
     if (!iso.includes("T")) return "All day";
     const match = iso.match(/T(\d{2}):(\d{2})/);
     if (!match) return "";
     const h = Number(match[1]);
-    return ((h % 12) || 12) + ":" + match[2] + (h >= 12 ? " pm" : " am") + " Adelaide time";
+    return ((h % 12) || 12) + ":" + match[2] + (h >= 12 ? " pm" : " am") + (includeZone ? " Adelaide time" : "");
   }
 
   function formatDate(iso) {
@@ -214,7 +228,11 @@
       dateBlock.appendChild(make("span", "upcoming-mon", new Intl.DateTimeFormat("en-AU", {month: "short", timeZone: "UTC"}).format(date).toUpperCase()));
       dateBlock.appendChild(make("span", "upcoming-day", date.getUTCDate()));
       const body = make("div", "upcoming-body");
-      body.appendChild(make("div", "upcoming-when", formatTime(ev.start)));
+      const times = formatTime(ev.start, false) +
+        (ev.end && ev.start.includes("T") && !ev.allDay
+          ? " – " + (ev.end.slice(0, 10) !== ev.start.slice(0, 10) ? formatDate(ev.end) + ", " : "") + formatTime(ev.end, false)
+          : "");
+      body.appendChild(make("div", "upcoming-when", times));
       body.appendChild(make("div", "upcoming-weekday", new Intl.DateTimeFormat("en-AU", { weekday: "long", timeZone: "UTC" }).format(date)));
       body.appendChild(make("div", "upcoming-title", ev.title));
       const props = ev.extendedProps || {};
@@ -266,8 +284,9 @@
       renderError(element, new Error("FullCalendar library missing"));
       return;
     }
+    const roomId = element.getAttribute("data-room-id");
     const calendar = new root.FullCalendar.Calendar(element, {
-      initialView: "listMonth",
+      initialView: "dayGridMonth",
       // FullCalendar v6 uses UTC-coercion for named zones without a timezone plugin.
       // Our event strings represent Adelaide wall times; do not use JS local dates
       // from FullCalendar for formatting or persistence.
@@ -275,12 +294,16 @@
       height: "auto",
       firstDay: 1,
       headerToolbar: { left: "prev,next today", center: "title", right: "dayGridMonth,listMonth" },
+      displayEventEnd: true,
       eventTimeFormat: { hour: "numeric", minute: "2-digit", meridiem: "short" },
       events: function (range, success, failure) {
         loadData().then(data => {
-          const events = publicEventsForRange(data, range.startStr.slice(0, 10), range.endStr.slice(0, 10));
+          const first = range.startStr.slice(0, 10), last = range.endStr.slice(0, 10);
+          const events = roomId
+            ? roomCalendarEventsForRange(data, first, last, roomId)
+            : publicEventsForRange(data, first, last);
           success(events.map(event => {
-            const club = event.extendedProps.clubName;
+            const club = (event.extendedProps || {}).clubName;
             const title = club && !event.title.toLowerCase().includes(club.toLowerCase())
               ? club + " — " + event.title : event.title;
             return Object.assign({}, event, { title });
@@ -294,10 +317,13 @@
         info.jsEvent.preventDefault();
         const props = info.event.extendedProps || {};
         const start = info.event.startStr;
+        const end = info.event.endStr;
+        const times = info.event.allDay ? "All day" : "Start: " + formatTime(start) +
+          (end ? "\nEnd: " + (end.slice(0, 10) !== start.slice(0, 10) ? formatDate(end) + " — " : "") + formatTime(end) : "");
         const room = props.roomId ? "Room: " + props.roomId + "\n" : "";
         const club = props.clubName ? "Club: " + props.clubName + "\n" : "";
         const url = props.url && /^https?:\/\//i.test(props.url) ? "\nMore information: " + props.url : "";
-        alert(info.event.title + "\n" + formatDate(start) + "\n" + formatTime(start) + "\n" + club + room + (props.place || VENUE) + url);
+        alert(info.event.title + "\n" + formatDate(start) + "\n" + times + "\n" + club + room + (props.place || VENUE) + url);
       }
     });
     calendar.render();
@@ -512,7 +538,7 @@
 
   const api = {
     addDays, nthWeekday, expandRecurring, normalizeOneOff, publicEventsForRange,
-    roomOccupancyForRange, findRoomConflicts, formatTime, todayInAdelaide, loadData,
+    roomOccupancyForRange, roomCalendarEventsForRange, findRoomConflicts, formatTime, todayInAdelaide, loadData,
     initRoomHireForm, initRoomHirePhotos, postRoomHireForm, formspreeErrorMessage
   };
   root.JPCCEvents = api;

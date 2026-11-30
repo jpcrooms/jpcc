@@ -4,14 +4,33 @@ toc: true
 ---
 
 Headlines are pulled from public sources for Murray Bridge, South Australia.
-Last fetched **2026-11-30 07:55 UTC**. Follow the link for the full story.
+Last fetched **2026-11-30 08:26 UTC**. Follow the link for the full story.
 
 Club items stay on the [News](news.qmd) page.
 
 This digest is generated automatically with AI assistance from linked sources.
 
+## Council
+
+- **2026-11-23 — [Christmas lights competition is ready to shine again in 2026](https://www.murraybridge.news/christmas-lights-competition-is-ready-to-shine-again-in-2026/)**
+  Murray Bridge residents, businesses and community groups can enter the council's Christmas lights competition, with nominations open until December 9.
+
+## Community and Events
+
+- **2026-11-27 — [Bridge sings out for carols](https://murrayvalleystandard.com.au/news/2026/11/27/bridge-sings-out-for-carols/)**
+  The annual Murray Bridge Christmas Carols are returning for the festive season, with the event planned at the Wharf precinct.
+
+- **2026-11-26 — [Community event will celebrate people living with a disability](https://www.murraybridge.news/community-event-will-celebrate-people-living-with-a-disability/)**
+  The council is inviting Murray Bridge residents to a free December 4 gathering celebrating inclusion and the contributions of people with disability.
+
+- **2026-11-26 — [River safety comes into focus as Murray Bridge Life Saving Club launches season](https://www.murraybridge.news/river-safety-comes-into-focus-as-murray-bridge-life-saving-club-launches-season/)**
+  The club's fifth summer season brings free try-out sessions and water-safety programs for children, teens and older residents.
+
+- **2026-11-26 — [Photo gallery: Murray Bridge Christmas Pageant 2026](https://www.murraybridge.news/photo-gallery-murray-bridge-christmas-pageant-2026/)**
+  Thousands lined Murray Bridge streets for the annual Christmas pageant, as floats processed from Bridge Street to Sturt Reserve.
+
 ## Environment
 
-- **2026-11-04 — [Could fish screens cut irrigator costs?](https://www.landscape.sa.gov.au/mr/blog/could-fish-screens-cut-irrigator-costs)**
-  A trial at Woolenook Fruits in Murtho is testing whether fish screens can reduce irrigation water use and filter flushing while protecting native fish. Monitoring will continue through the 2026–27 irrigation season.
+- **2026-11-30 — [Prescribed burn gets underway at Monarto](https://www.murraybridge.news/prescribed-burn-gets-underway-at-monarto/)**
+  The service began an 18.6-hectare prescribed burn at Monarto Woodlands Conservation Park on November 30 to reduce bushfire fuel.
 

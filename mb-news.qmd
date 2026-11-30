@@ -6,7 +6,7 @@ toc: true
 Headlines are pulled from public sources for Murray Bridge, South Australia.
 Last fetched **2026-11-11 06:30 UTC**. Follow the link for the full story.
 
-Club items stay on the [News](mb-news.qmd) page.
+Club items stay on the [News](news.qmd) page.
 Local sources: [Rural City of Murray Bridge](https://www.murraybridge.sa.gov.au/council/latest-news), [Murray Valley Standard](https://www.murrayvalleystandard.com.au/), [Murray Bridge News](https://murraybridge.news/), [SA Police](https://www.police.sa.gov.au/).
 
 ## [Rural City of Murray Bridge](https://www.murraybridge.sa.gov.au/council/latest-news)

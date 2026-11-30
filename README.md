@@ -348,3 +348,61 @@ Social Garden and Radio Club meetings use their allocated club rooms and do not
 block either hire hall. No club meetings are currently assigned to `room-2`.
 Recurring rules have no ending date unless `until` is supplied, so long-term
 bookings continue to appear as visitors navigate future calendar months.
+
+## Daily Murray Bridge news with Copilot
+
+`.github/workflows/daily-mb-news.yml` researches and publishes `mb-news.qmd`
+every day at 21:17 UTC (06:47 Adelaide standard time / 07:47 daylight time).
+It also supports **Actions → Daily Murray Bridge news → Run workflow**.
+Scheduled jobs run from the default branch and GitHub may delay their start.
+
+One-time GitHub setup:
+
+1. Commit and push the workflow, prompt, builder and tests to the default branch.
+2. The workflow uses GitHub's automatic `GITHUB_TOKEN` with
+   `copilot-requests: write`; no personal token or repository secret is needed.
+   For a personally owned repository, usage draws on the owner's Copilot seat.
+   For an organization-owned repository, enable **Allow use of Copilot CLI
+   billed to the organization**; usage is metered to the organization.
+3. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+4. Allow the Actions bot to push generated updates to the default branch. Branch
+   protection/rulesets must permit this workflow's commits. Ensure the
+   `github-pages` environment permits deployment from the default branch without
+   required manual approval if fully automatic publication is desired.
+5. Run the workflow manually once and check both jobs and the published news page.
+
+The research job has read-only repository access plus permission to make Copilot requests. Copilot may read files and
+browse the approved news sources, but cannot write files or execute commands.
+Its JSON response is checked by `scripts/build-mb-news.py`: 1–12 articles,
+publication dates within 30 days, approved HTTPS source URLs, duplicate detection,
+summary length and exact evidence excerpts found in independently fetched HTML.
+All checks must pass before a candidate page is uploaded for publication.
+Generation writes only to the runner temporary directory, leaving the checked-out
+page untouched. Copilot failures (including exhausted allowance) and invalid
+output skip publication with a warning in the Actions summary. The next daily
+run tries again; the existing page and its last-fetched timestamp stay unchanged. Model output is escaped
+and inserted into a fixed Quarto template, retaining the existing page's dated
+linked headlines, sections and short summaries. Evidence excerpts are not published.
+The page states that the digest is generated with AI assistance.
+
+The publish job renders the site, checks the HTML, commits `mb-news.qmd` and
+`docs/`, and deploys the rendered site directly to Pages. Direct deployment is
+intentional: commits made with `GITHUB_TOKEN` do not trigger a separate Pages
+branch build. The render job uses macOS because the existing hall-photo script
+requires `sips` for HEIC originals. Other source edits are not committed by this job.
+
+Invalid JSON, unavailable articles, empty results, expired credentials, failed
+validation or a failed render stop publication and preserve the live page. If
+commit succeeds but deployment fails, the repository contains the new page but
+the live site remains at its previous deployment; rerun after resolving the failure.
+Errors are visible in the Actions run logs. A source blocking automated access
+will fail validation rather than publish unverified text. Checks confirm source
+excerpts and date bounds, not the accuracy of every AI paraphrase or that the
+model correctly identified the publication date; periodically review the digest.
+
+Adjust source guidance in `.github/prompts/daily-mb-news.txt`. If adding a new
+source, also update the URL permissions in the workflow and the builder's `HOSTS`.
+The old news page is not treated as evidence and is retained until the first
+successful automated update. This workflow does not change the club News page.
+
+Validation: `python3 -m unittest discover -s tests -p 'test_build_mb_news.py' -v`.

@@ -77,8 +77,9 @@ class NewsTests(unittest.TestCase):
             executable.chmod(0o755)
             result = subprocess.run(['bash', '-e', '-c', research['run']], cwd=directory,
                 env={**os.environ, 'PATH': str(directory) + os.pathsep + os.environ['PATH'],
-                     'RUNNER_TEMP': str(directory)}, capture_output=True, text=True)
+                     'RUNNER_TEMP': str(directory), 'COPILOT_GITHUB_TOKEN': 'test-placeholder'}, capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
+            self.assertIn('Usage allowance exhausted', (directory / 'mb-news.json').read_text())
             self.assertEqual(page.read_text(), 'Existing page and original timestamp\n')
             self.assertFalse((directory / 'validated-news/mb-news.qmd').exists())
 

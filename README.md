@@ -377,7 +377,7 @@ The research job has read-only repository access and uses the personal token for
 browse the approved news sources, but cannot write files or execute commands.
 Its JSON response is checked by `scripts/build-mb-news.py`: 4–12 articles across at least two source websites and two sections,
 publication dates within 30 days, approved HTTPS source URLs, duplicate detection,
-summary length and exact evidence excerpts found in independently fetched HTML.
+summary length and consecutive evidence words found in independently fetched HTML (allowing punctuation differences while preserving numbers and word order).
 Each article also needs a verified excerpt containing Murray Bridge to support
 its local connection. Copilot must check every configured source and report
 access problems; the validation step logs these source reports. Thin digests
@@ -402,7 +402,9 @@ Invalid JSON, unavailable articles, empty results, expired credentials, failed
 validation or a failed render stop publication and preserve the live page. If
 commit succeeds but deployment fails, the repository contains the new page but
 the live site remains at its previous deployment; rerun after resolving the failure.
-Errors are visible in the Actions run logs. A source blocking automated access
+Errors are visible in the Actions run logs. Expected data rejections are reported
+as skipped updates, without a Python traceback. Publication requires the explicit
+`ready=true` validation output, not merely a successful validation step. A source blocking automated access
 will fail validation rather than publish unverified text. Checks confirm source
 excerpts and date bounds, not the accuracy of every AI paraphrase or that the
 model correctly identified the publication date; periodically review the digest.

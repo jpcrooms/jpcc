@@ -17,8 +17,8 @@ the validator will keep the existing page if the coverage is too thin.
 
 Sources:
 https://www.murraybridge.sa.gov.au/council/latest-news
-https://murraybridge.news/
-https://www.murrayvalleystandard.com.au/
+https://www.murraybridge.news/
+https://murrayvalleystandard.com.au/
 https://www.police.sa.gov.au/sa-police-news-assets/murray-mallee-region
 https://pir.sa.gov.au/news
 https://www.landscape.sa.gov.au/mr/news

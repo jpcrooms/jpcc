@@ -34,6 +34,16 @@ class NewsTests(unittest.TestCase):
     def validate(self, payload):
         return news.validate(payload, self.today, lambda url: self.evidence)
 
+    def test_evidence_tolerates_punctuation_but_not_changed_facts(self):
+        self.assertTrue(news.evidence_matches(
+            'The competition is open to eligible properties within the Rural City of Murray Bridge.',
+            'The competition is open to eligible properties within the Rural City of Murray Bridge, with one nomination permitted.'))
+        self.assertTrue(news.evidence_matches('An 18-year-old man from Murray Bridge was reported',
+            'An 18-year-old man from Murray Bridge, was reported'))
+        self.assertFalse(news.evidence_matches('The result was 0.179', 'The result was 0.079'))
+        self.assertFalse(news.evidence_matches('Police confirmed theft', 'Police have not confirmed theft'))
+        self.assertFalse(news.evidence_matches('Murray Bridge', 'Murray Bridgeland'))
+
     def test_valid_digest_matches_page_structure(self):
         page = news.render(self.validate(self.payload), dt.datetime(2026, 11, 30, tzinfo=dt.timezone.utc))
         self.assertTrue(page.startswith('---\ntitle: "Murray Bridge news"\ntoc: true\n---'))
@@ -112,6 +122,23 @@ class NewsTests(unittest.TestCase):
             self.assertIn('Usage allowance exhausted', (directory / 'mb-news.json').read_text())
             self.assertEqual(page.read_text(), 'Existing page and original timestamp\n')
             self.assertFalse((directory / 'validated-news/mb-news.qmd').exists())
+
+    def test_actions_reports_insufficient_news_as_skip_without_replacing_page(self):
+        builder = Path(__file__).resolve().parents[1] / 'scripts/build-mb-news.py'
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            page = directory / 'mb-news.qmd'
+            page.write_text('Existing news and timestamp')
+            candidate = directory / 'result.json'
+            candidate.write_text('{"articles": []}')
+            output = directory / 'github-output'
+            result = subprocess.run([sys.executable, str(builder), str(candidate),
+                '--output', str(page), '--github-output', str(output)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(output.read_text(), 'ready=false\n')
+            self.assertIn('News update skipped', result.stdout)
+            self.assertNotIn('Traceback', result.stderr)
+            self.assertEqual(page.read_text(), 'Existing news and timestamp')
 
     def test_invalid_output_preserves_existing_page_and_timestamp(self):
         builder = Path(__file__).resolve().parents[1] / 'scripts/build-mb-news.py'

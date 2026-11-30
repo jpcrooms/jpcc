@@ -13,7 +13,7 @@ calendar can be added without rewriting the event engine. Stage 1.3 added a room
 | --- | --- |
 | `clubs/<your-club>.qmd` | This club's details and recurring event rules (under `jpcc:` in YAML front matter) |
 | `events.json` | One-off, public events that should appear on the website calendar |
-| `data/rooms.json` | Names and IDs of the building's two rooms |
+| `data/rooms.json` | Names and IDs of the two hire halls and three club rooms |
 | `bookings.json` | Manually confirmed room-hire records (currently empty; **not** automatically populated by form submissions) |
 | `room-hire.qmd` | Public hall descriptions, photo galleries and the Formspree enquiry form |
 | `room-hire-thank-you.qmd` | Success page after an accepted enquiry |
@@ -44,6 +44,7 @@ Put this in the club page's YAML front matter (between its `---` markers):
 jpcc:
   id: example-club
   name: Example Club
+  clubroom: room-1  # Large Hall; room-2 = Small Hall; null = unassigned
   events:
     - id: regular-meeting
       title: Example Club meeting
@@ -52,7 +53,6 @@ jpcc:
       startDate: '2026-11-01'
       startTime: '18:30'
       endTime: '20:30'
-      roomId: room-1  # Optional: omit until the room is confirmed
       location: Johnstone Park Combined Clubrooms
       skipDates: ['2026-12-24']
 ```
@@ -76,6 +76,12 @@ finishing time is unknown. **For room bookings, both `roomId` and `endTime`
 are required**; otherwise the site must not assume that a room is occupied.
 Supported recurrence types in stage 1: **weekly** and **monthly by weekday**.
 For irregular meetings, use one-off events in `events.json` instead.
+
+Set `jpcc.clubroom` to `room-1` (Large Hall), `room-2` (Small Hall), or
+`club-1`, `club-2`, `club-3`, or `null` (no assigned room). All meetings inherit this default during the
+data build. A meeting can override it with `roomId: room-2`, for example,
+or `roomId: null` to avoid reserving either hall. Assigned meetings require
+an `endTime`; invalid room values fail the build.
 
 Each club needs a unique `jpcc.id`, and each schedule needs an `id` unique
 within its club. Clubs with no agreed recurrence can set `events: []`.
@@ -140,10 +146,13 @@ according to the hall, checks that finish is later than start (including overnig
 and asks for a recurring description. Native HTML fields still work without
 JavaScript. The Formspree service handles the actual submission and response.
 
-Hall mapping in `data/rooms.json`:
+Room mapping in `data/rooms.json`:
 
 - `room-1` = **Large Hall**, up to **80 seated**
 - `room-2` = **Small Hall**, up to **25 seated**
+- `club-1` = **Club Room 1**, allocated to Social Garden Group (`socgar`)
+- `club-2` = **Club Room 2**, allocated to Lower Murray Radio Club (`vk5alm`)
+- `club-3` = **Club Room 3**, available for long-term lease (also advertised on the Clubs page)
 
 Included facilities: kitchen, wheelchair-accessible entrances, accessible
 toilets and accessible parking. Standard hire rates apply and an additional
@@ -187,10 +196,9 @@ The shared JavaScript already provides `roomOccupancyForRange()` and
 but a single room cannot safely have overlapping confirmed reservations.
 The Room Hire page links to separate Large Hall and Small Hall calendars beside
 the photos. Each shows meetings assigned to that hall and confirmed hires;
-private hires display as "Private hire". Add `roomId: room-1` (Large Hall) or
-`roomId: room-2` (Small Hall) and a quoted `endTime` to each club event rule,
-then render and publish. Assign rooms per event so a club can use different halls
-for different meetings. Unassigned meetings are not shown on either room calendar.
+private hires display as "Private hire". Set `jpcc.clubroom` for each club and a quoted `endTime` on its meetings,
+then render and publish. Use an event-level `roomId` to override the club default
+for meetings that use a different hall. Unassigned meetings are not shown on either room calendar.
 
 **The public enquiry form exists**, but an approval workflow and live double-booking
 prevention are not implemented yet. A GitHub Pages website alone
@@ -334,3 +342,9 @@ Formspree's `_gotcha` honeypot is a free-plan feature. A non-empty `_gotcha` fie
 Formspree **also has independent, automatic spam classification** which may flag legitimate test submissions. If a message shows up in Formspree's *Spam* tab, check its details and look for a *Not spam/Move to Inbox* action if one is offered. If this is unavailable, contact Formspree support with the timestamp and sample message. This cannot be fixed in the Quarto website, and a 200/OK Formspree response does **not** guarantee delivery to an inbox. For testing, use a realistic, distinct message, and avoid repeatedly sending the same short text. Check the actual Formspree inbox rather than relying only on the thank-you page.
 
 Leave the built-in CAPTCHA disabled for this JavaScript form unless you explicitly implement Formspree's embedded reCAPTCHA integration. **Never send real personal data in a published debug screenshot.**
+
+The existing recurring 8 Ball and Christadelphian meetings reserve `room-1`.
+Social Garden and Radio Club meetings use their allocated club rooms and do not
+block either hire hall. No club meetings are currently assigned to `room-2`.
+Recurring rules have no ending date unless `until` is supplied, so long-term
+bookings continue to appear as visitors navigate future calendar months.

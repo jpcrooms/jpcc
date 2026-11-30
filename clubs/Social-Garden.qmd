@@ -6,6 +6,7 @@ listing-order: 3
 jpcc:
   id: socgar
   name: Social Garden Group
+  clubroom: club-1  # Room ID from data/rooms.json; null = unassigned
   events:
     - id: club-meeting
       title: Meeting
@@ -14,9 +15,7 @@ jpcc:
       weeks: [1 ]
       startDate: '2026-01-01'
       startTime: '09:00'
-      # endTime is deliberately unspecified: the supplied page only says 7 pm.
-      # Add e.g. endTime: '21:00' once the club confirms its finishing time.
-      # Set roomId to room-1 or room-2 ONLY when the room is confirmed.
+      endTime: '12:00'
       location: JPCC
       # skipDates: ['2026-12-23']
 ---

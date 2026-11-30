@@ -7,6 +7,7 @@ listing-order: 1
 jpcc:
   id: vk5alm
   name: Lower Murray Radio Club
+  clubroom: club-2  # Room ID from data/rooms.json; null = unassigned
   events:
     - id: club-meeting
       title: Radio Club meeting
@@ -15,9 +16,7 @@ jpcc:
       weeks: [2, 4]
       startDate: '2026-01-01'
       startTime: '19:00'
-      # endTime is deliberately unspecified: the supplied page only says 7 pm.
-      # Add e.g. endTime: '21:00' once the club confirms its finishing time.
-      # Set roomId to room-1 or room-2 ONLY when the room is confirmed.
+      endTime: '21:30'
       location: JPCC
       # skipDates: ['2026-12-23']
 ---

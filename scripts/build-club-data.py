@@ -51,7 +51,7 @@ def iso_date(value, path: Path, key: str) -> str:
     return value
 
 
-def validate_rule(raw: dict, club_id: str, path: Path, rooms: set[str], position: int) -> dict:
+def validate_rule(raw: dict, club_id: str, path: Path, rooms: set[str], position: int, clubroom: str | None = None) -> dict:
     if not isinstance(raw, dict):
         fail(path, f"event #{position} must be a YAML object")
     rule = dict(raw)
@@ -94,11 +94,13 @@ def validate_rule(raw: dict, club_id: str, path: Path, rooms: set[str], position
         if not isinstance(weekdays, list) or not weekdays or any(d not in WEEKDAYS for d in weekdays):
             fail(path, f"event '{rule_id}' weekdays must list mon..sun")
         rule["weekdays"] = weekdays
-    room = rule.get("roomId")
-    if room is not None and room not in rooms:
+    room = rule.get("roomId", clubroom)
+    if room is not None and (not isinstance(room, str) or room not in rooms):
         fail(path, f"event '{rule_id}' unknown roomId '{room}'")
     if room is not None and end_time is None:
         fail(path, f"event '{rule_id}' needs endTime when roomId reserves a room")
+    if room is not None:
+        rule["roomId"] = room
     skip = rule.get("skipDates", [])
     if not isinstance(skip, list):
         fail(path, f"event '{rule_id}' skipDates must be a list")
@@ -116,10 +118,13 @@ def validate_rule(raw: dict, club_id: str, path: Path, rooms: set[str], position
 
 def build() -> list[dict]:
     rooms = json.loads(ROOMS_FILE.read_text(encoding="utf-8"))
-    if not isinstance(rooms, list) or len(rooms) != 2:
-        raise ValueError("data/rooms.json should describe exactly two rooms")
+    if not isinstance(rooms, list) or not rooms:
+        raise ValueError("data/rooms.json must contain a nonempty list of rooms")
+    if any(not isinstance(room, dict) or not isinstance(room.get("id"), str)
+           or not IDENT.fullmatch(room["id"]) for room in rooms):
+        raise ValueError("Each room needs a lowercase kebab-case id")
     room_ids = {room["id"] for room in rooms}
-    if len(room_ids) != 2:
+    if len(room_ids) != len(rooms):
         raise ValueError("Each room needs a unique id")
     clubs = []
     seen = set()
@@ -137,14 +142,17 @@ def build() -> list[dict]:
         seen.add(cid)
         if not isinstance(name, str) or not name.strip():
             fail(path, "jpcc.name must be nonempty text")
+        clubroom = jpcc.get("clubroom")
+        if clubroom is not None and (not isinstance(clubroom, str) or clubroom not in room_ids):
+            fail(path, "jpcc.clubroom must be an id from data/rooms.json, or null")
         events = jpcc.get("events", [])
         if not isinstance(events, list):
             fail(path, "jpcc.events must be a list")
-        rules = [validate_rule(r, cid, path, room_ids, i) for i, r in enumerate(events, 1)]
+        rules = [validate_rule(r, cid, path, room_ids, i, clubroom) for i, r in enumerate(events, 1)]
         ids = [r["id"] for r in rules]
         if len(ids) != len(set(ids)):
             fail(path, "recurring event IDs must be unique within each club")
-        clubs.append({"id": cid, "name": name, "page": path.relative_to(ROOT).as_posix(), "events": rules})
+        clubs.append({"id": cid, "name": name, "clubroom": clubroom, "page": path.relative_to(ROOT).as_posix(), "events": rules})
     OUT_FILE.parent.mkdir(exist_ok=True, parents=True)
     OUT_FILE.write_text(json.dumps(clubs, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return clubs

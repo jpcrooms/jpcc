@@ -35,3 +35,18 @@ test('overnight hires overlap the range but a hire ending at its start does not'
   ] };
   assert.deepEqual(roomCalendarEventsForRange(data, '2026-11-30', '2026-12-01', 'room-2').map(e => e.id), ['overnight']);
 });
+
+test('current long-term club bookings occupy only their assigned rooms in future years', () => {
+  const clubs = require('../data/clubs.json');
+  const data = { clubs, events: [], bookings: [] };
+  const large = roomCalendarEventsForRange(data, '2036-11-01', '2036-12-01', 'room-1');
+  assert.deepEqual([...new Set(large.map(e => e.extendedProps.clubId))].sort(),
+    ['8ball', 'murray-bridge-christadelphians']);
+  assert.ok(large.every(e => e.end > e.start));
+  assert.equal(roomCalendarEventsForRange(data, '2036-11-01', '2036-12-01', 'room-2').length, 0);
+  for (const [room, club] of [['club-1', 'socgar'], ['club-2', 'vk5alm']]) {
+    const meetings = roomCalendarEventsForRange(data, '2036-11-01', '2036-12-01', room);
+    assert.ok(meetings.length > 0);
+    assert.ok(meetings.every(e => e.extendedProps.clubId === club));
+  }
+});

@@ -1,6 +1,6 @@
 # Johnstone Park Combined Clubrooms — shared Quarto calendar (stage 1.6)
 
-Website: https://jpcrooms.github.io/jpcc/
+Website: y
 
 This version replaces the duplicated event JavaScript in `index.qmd` and
 `events.qmd` with **one shared script**, `assets/js/jpcc-events.js`.

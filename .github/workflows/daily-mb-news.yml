@@ -1,0 +1,127 @@
+name: Daily Murray Bridge news
+
+on:
+  schedule:
+    # 06:47 Adelaide standard time / 07:47 daylight time.
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: daily-mb-news
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      copilot-requests: write
+    outputs:
+      ready: ${{ steps.validate.outcome == 'success' && steps.research.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+      - name: Research recent local news
+        id: research
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          prompt="Today is $(date -u +%F) UTC. $(cat .github/prompts/daily-mb-news.txt)"
+          copilot -p "$prompt" -s --no-ask-user \
+            --allow-tool=read \
+            --allow-tool='url(https://www.murraybridge.sa.gov.au)' \
+            --allow-tool='url(https://murraybridge.news)' \
+            --allow-tool='url(https://www.murraybridge.news)' \
+            --allow-tool='url(https://www.murrayvalleystandard.com.au)' \
+            --allow-tool='url(https://www.police.sa.gov.au)' \
+            --allow-tool='url(https://pir.sa.gov.au)' \
+            --allow-tool='url(https://www.landscape.sa.gov.au)' \
+            --deny-tool=shell --deny-tool=write \
+            > "$RUNNER_TEMP/mb-news.json"
+      - name: Validate dates, links, source evidence and format
+        id: validate
+        if: steps.research.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/validated-news"
+          python scripts/build-mb-news.py "$RUNNER_TEMP/mb-news.json" --output "$RUNNER_TEMP/validated-news/mb-news.qmd"
+      - uses: actions/upload-artifact@v4
+        if: steps.validate.outcome == 'success'
+        with:
+          name: validated-news
+          path: ${{ runner.temp }}/validated-news/mb-news.qmd
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Report skipped update
+        if: always() && (steps.research.outcome != 'success' || steps.validate.outcome != 'success')
+        run: |
+          echo '::warning::News update skipped. The existing page and published site have been left unchanged.'
+          echo 'News update skipped: Copilot was unavailable or the output failed validation. No page was replaced, committed or published. The next daily run will try again.' >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: generate
+    if: needs.generate.outputs.ready == 'true'
+    # Existing pre-render photo conversion uses macOS sips for HEIC files.
+    runs-on: macos-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-news
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install Quarto and build dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Render website
+        run: quarto render
+      - name: Check rendered page
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          page = Path('docs/mb-news.html').read_text()
+          for expected in ('Murray Bridge news', 'Last fetched', 'news.html'):
+              if expected not in page:
+                  raise SystemExit('Rendered news page is incomplete: ' + expected)
+          PY
+      - uses: actions/configure-pages@v5
+      - name: Save generated source and website
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add mb-news.qmd docs
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update daily Murray Bridge news'
+            git push origin HEAD:"${{ github.event.repository.default_branch }}"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

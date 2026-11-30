@@ -377,7 +377,7 @@ The research job has read-only repository access and uses the personal token for
 browse the approved news sources, but cannot write files or execute commands.
 Its JSON response is checked by `scripts/build-mb-news.py`: 4–12 articles across at least two source websites and two sections,
 publication dates within 30 days, approved HTTPS source URLs, duplicate detection,
-summary length and exact evidence excerpts found in independently fetched HTML.
+summary length and consecutive evidence words found in independently fetched HTML (allowing punctuation differences while preserving numbers and word order).
 Each article also needs a verified excerpt containing Murray Bridge to support
 its local connection. Copilot must check every configured source and report
 access problems; the validation step logs these source reports. Thin digests

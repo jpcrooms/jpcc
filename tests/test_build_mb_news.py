@@ -34,6 +34,16 @@ class NewsTests(unittest.TestCase):
     def validate(self, payload):
         return news.validate(payload, self.today, lambda url: self.evidence)
 
+    def test_evidence_tolerates_punctuation_but_not_changed_facts(self):
+        self.assertTrue(news.evidence_matches(
+            'The competition is open to eligible properties within the Rural City of Murray Bridge.',
+            'The competition is open to eligible properties within the Rural City of Murray Bridge, with one nomination permitted.'))
+        self.assertTrue(news.evidence_matches('An 18-year-old man from Murray Bridge was reported',
+            'An 18-year-old man from Murray Bridge, was reported'))
+        self.assertFalse(news.evidence_matches('The result was 0.179', 'The result was 0.079'))
+        self.assertFalse(news.evidence_matches('Police confirmed theft', 'Police have not confirmed theft'))
+        self.assertFalse(news.evidence_matches('Murray Bridge', 'Murray Bridgeland'))
+
     def test_valid_digest_matches_page_structure(self):
         page = news.render(self.validate(self.payload), dt.datetime(2026, 11, 30, tzinfo=dt.timezone.utc))
         self.assertTrue(page.startswith('---\ntitle: "Murray Bridge news"\ntoc: true\n---'))

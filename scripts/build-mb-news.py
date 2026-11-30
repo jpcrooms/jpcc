@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 
@@ -71,6 +72,16 @@ def normalized(value):
     return ' '.join(html.unescape(value).split()).casefold()
 
 
+def evidence_matches(excerpt, source):
+    # HTML emphasis and excerpts ending mid-sentence can change punctuation.
+    # Require consecutive complete words, preserving decimal numbers and order.
+    def words(value):
+        value = unicodedata.normalize('NFKC', normalized(value))
+        return re.findall(r"\w+(?:[.,]\d+)*", value)
+    needle, haystack = words(excerpt), words(source)
+    return bool(needle) and (' ' + ' '.join(needle) + ' ') in (' ' + ' '.join(haystack) + ' ')
+
+
 def plain(value, limit):
     if (not isinstance(value, str) or not value.strip() or len(value) > limit
             or any(ord(c) < 32 for c in value)):
@@ -100,13 +111,16 @@ def validate(payload, today, fetch=fetch_text):
         if identity in seen:
             raise ValueError('Duplicate article')
         seen.add(identity)
-        source_text = normalized(fetch(url))
-        if normalized(item['evidence']) not in source_text:
-            raise ValueError('Article evidence could not be verified at its source')
+        try:
+            source_text = normalized(fetch(url))
+        except OSError as error:
+            raise ValueError(f"{item['title']}: cannot verify source {url}: {error}") from error
+        if not evidence_matches(item['evidence'], source_text):
+            raise ValueError(f"{item['title']}: evidence words could not be verified at {url}")
         locality = normalized(item['localityEvidence'])
         if (not 3 <= len(locality.split()) <= 40 or 'murray bridge' not in locality
-                or locality not in source_text):
-            raise ValueError('Missing verified Murray Bridge connection; keeping the existing page')
+                or not evidence_matches(locality, source_text)):
+            raise ValueError(f"{item['title']}: localityEvidence does not provide a verified Murray Bridge connection at {url}; keeping the existing page")
     sources = {urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.') for a in articles}
     if len(sources) < 2 or len({a['section'] for a in articles}) < 2:
         raise ValueError('Need at least two sources and two sections; keeping the existing page')
@@ -155,7 +169,7 @@ def main():
         articles = validate(payload, now.date())
     except (ValueError, OSError, KeyError, TypeError) as error:
         if args.github_output is None:
-            raise
+            raise SystemExit('News update skipped: ' + str(error)) from None
         with args.github_output.open('a') as output:
             output.write('ready=false\n')
         print('News update skipped: ' + str(error))

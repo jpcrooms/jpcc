@@ -15,6 +15,7 @@ HOSTS = {'www.murraybridge.sa.gov.au', 'murraybridge.sa.gov.au',
          'www.murrayvalleystandard.com.au', 'murrayvalleystandard.com.au',
          'www.police.sa.gov.au', 'police.sa.gov.au', 'pir.sa.gov.au',
          'www.landscape.sa.gov.au', 'landscape.sa.gov.au'}
+MIN_ARTICLES = 4
 SECTIONS = ('Council', 'Police', 'Community and Events', 'Business and Development', 'Environment', 'Sport')
 
 
@@ -79,13 +80,13 @@ def plain(value, limit):
 
 def validate(payload, today, fetch=fetch_text):
     articles = payload.get('articles') if isinstance(payload, dict) else None
-    if not isinstance(articles, list) or not 1 <= len(articles) <= 12:
-        raise ValueError('Expected 1–12 verified articles; keeping the existing page')
+    if not isinstance(articles, list) or not MIN_ARTICLES <= len(articles) <= 12:
+        raise ValueError('Expected 4–12 verified local articles; keeping the existing page')
     seen = set()
     for item in articles:
         if not isinstance(item, dict):
             raise ValueError('Article must be an object')
-        for key, limit in [('title', 160), ('summary', 500), ('evidence', 500), ('url', 2000)]:
+        for key, limit in [('title', 160), ('summary', 500), ('evidence', 500), ('localityEvidence', 700), ('url', 2000)]:
             item[key] = plain(item.get(key), limit)
         if item.get('section') not in SECTIONS:
             raise ValueError('Unknown news section')
@@ -99,8 +100,16 @@ def validate(payload, today, fetch=fetch_text):
         if identity in seen:
             raise ValueError('Duplicate article')
         seen.add(identity)
-        if normalized(item['evidence']) not in normalized(fetch(url)):
+        source_text = normalized(fetch(url))
+        if normalized(item['evidence']) not in source_text:
             raise ValueError('Article evidence could not be verified at its source')
+        locality = normalized(item['localityEvidence'])
+        if (not 3 <= len(locality.split()) <= 40 or 'murray bridge' not in locality
+                or locality not in source_text):
+            raise ValueError('Missing verified Murray Bridge connection; keeping the existing page')
+    sources = {urllib.parse.urlsplit(a['url']).hostname.removeprefix('www.') for a in articles}
+    if len(sources) < 2 or len({a['section'] for a in articles}) < 2:
+        raise ValueError('Need at least two sources and two sections; keeping the existing page')
     return sorted(articles, key=lambda a: a['date'], reverse=True)
 
 
@@ -134,6 +143,13 @@ def main():
     args = parser.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
     payload = json.loads(args.input.read_text())
+    # Print only a bounded, escaped research report, never raw model instructions.
+    checks = payload.get('sourceChecks', []) if isinstance(payload, dict) else []
+    if isinstance(checks, list):
+        for check in checks[:10]:
+            if isinstance(check, dict):
+                report = {key: str(check.get(key, ''))[:300] for key in ('url', 'status', 'note')}
+                print('Source check: ' + json.dumps(report, ensure_ascii=True), flush=True)
     articles = validate(payload, now.date())
     temporary = args.output.with_suffix('.qmd.tmp')
     temporary.write_text(render(articles, now), encoding='utf-8')

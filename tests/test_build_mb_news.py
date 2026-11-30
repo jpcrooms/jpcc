@@ -18,11 +18,18 @@ spec.loader.exec_module(news)
 class NewsTests(unittest.TestCase):
     def setUp(self):
         self.today = dt.date(2026, 11, 30)
-        self.evidence = 'The council announced a new community event for residents to attend this weekend.'
+        self.evidence = 'The council announced a new Murray Bridge community event for residents to attend this weekend.'
         self.payload = {'articles': [{'title': 'Community event announced', 'date': '2026-11-29',
             'url': 'https://www.murraybridge.sa.gov.au/council/latest-news/event',
             'section': 'Council', 'summary': 'Council announced a community event for residents.',
-            'evidence': self.evidence}]}
+            'evidence': self.evidence, 'localityEvidence': self.evidence}]}
+        original = self.payload['articles'][0]
+        for index in range(1, 4):
+            item = copy.deepcopy(original)
+            item['url'] = f'https://murraybridge.news/local-story-{index}'
+            item['title'] = f'Local story {index}'
+            item['section'] = 'Community and Events'
+            self.payload['articles'].append(item)
 
     def validate(self, payload):
         return news.validate(payload, self.today, lambda url: self.evidence)
@@ -49,6 +56,29 @@ class NewsTests(unittest.TestCase):
         for payload in invalid:
             with self.subTest(payload=payload), self.assertRaises(ValueError):
                 self.validate(payload)
+
+    def test_thin_or_single_source_digest_is_rejected(self):
+        payloads = []
+        thin = copy.deepcopy(self.payload)
+        thin['articles'] = thin['articles'][:1]
+        payloads.append(thin)
+        one_source = copy.deepcopy(self.payload)
+        for index, item in enumerate(one_source['articles']):
+            item['url'] = f'https://murraybridge.news/story-{index}'
+        payloads.append(one_source)
+        one_section = copy.deepcopy(self.payload)
+        for item in one_section['articles']:
+            item['section'] = 'Environment'
+        payloads.append(one_section)
+        for payload in payloads:
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                self.validate(payload)
+
+    def test_regional_story_without_local_connection_is_rejected(self):
+        payload = copy.deepcopy(self.payload)
+        payload['articles'][0]['localityEvidence'] = 'A trial at Woolenook Fruits in Murtho tests new fish screens.'
+        with self.assertRaisesRegex(ValueError, 'Murray Bridge connection'):
+            self.validate(payload)
 
     def test_generated_text_cannot_inject_quarto_or_html(self):
         self.payload['articles'][0]['summary'] = '<script>alert(1)</script> [click](javascript:bad) `{python}`'

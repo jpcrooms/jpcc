@@ -1,0 +1,38 @@
+---
+title: "Radio Club meeting times, all are welcome!"
+subtitle: "Lower Murray Radio Club — VK5ALM"
+toc: false
+listing-title: "Lower Murray Radio Club — VK5ALM"
+listing-order: 1
+jpcc:
+  id: vk5alm
+  name: Lower Murray Radio Club
+  clubroom: club-2  # Room ID from data/rooms.json; null = unassigned
+  events:
+    - id: club-meeting
+      title: Radio Club meeting
+      frequency: monthly
+      weekday: wed
+      weeks: [2, 4]
+      startDate: '2026-01-01'
+      startTime: '19:00'
+      endTime: '21:30'
+      location: JPCC
+      # skipDates: ['2026-12-23']
+---
+
+Our Radio club (which is affiliated with the Adelaide Hills Amateur Radio Society) meets at **7:00 p.m. on the second and fourth Wednesdays** each month at the "Combined clubs" in Johnstone Park, Murray Bridge.
+
+The entrance to Johnstone Park, which houses our club rooms, is at **12 Thomas Street, Murray Bridge**. 
+
+Anyone with an interest in radio communications is welcome.
+
+We look forward to seeing you there!
+
+## Upcoming club events
+
+<div data-club-events="vk5alm"></div>
+
+```{=html}
+<script defer data-jpcc-events src="../assets/js/jpcc-events.js"></script>
+```

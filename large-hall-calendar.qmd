@@ -1,0 +1,18 @@
+---
+title: "Large Hall calendar"
+toc: false
+include-in-header:
+  text: |
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+---
+
+Scheduled club meetings and confirmed hires for the **Large Hall** (up to 80 seated).
+All times are Adelaide local time. Only recorded reservations are shown;
+please confirm availability with the organisers before making plans.
+
+```{=html}
+<div id="calendar" data-room-id="room-1"></div>
+<script defer data-jpcc-events src="assets/js/jpcc-events.js"></script>
+```
+
+[Request a hall hire](room-hire.qmd#jpcc-room-hire-form) · [Small Hall calendar](small-hall-calendar.qmd)

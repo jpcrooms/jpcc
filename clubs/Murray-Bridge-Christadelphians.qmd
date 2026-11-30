@@ -1,0 +1,48 @@
+---
+title: "Murray Bridge Christadelphians"
+subtitle: ""
+toc: false
+listing-order: 2
+jpcc:
+  id: murray-bridge-christadelphians
+  name: Murray Bridge Christadelphians
+  clubroom: room-1  # Room ID from data/rooms.json; null = unassigned
+  events:
+  - id: thursday-meeting
+    title: Meeting
+    frequency: weekly
+    weekdays: [thu]
+    startDate: '2026-01-01'
+    startTime: '19:30'
+    endTime: '22:00'
+    location: JPCC
+    # skipDates: ['2026-12-23']
+
+  - id: sunday-meeting
+    title: Meeting
+    frequency: weekly
+    weekdays: [sun]
+    startDate: '2026-01-01'
+    startTime: '08:00'
+    endTime: '16:00'
+    location: JPCC
+    # skipDates: ['2026-12-23']
+---
+
+The Murray Bridge Christadelphians are a group of people who base our beliefs from the Bible, and the purpose of our page & website is to help people discover and learn more about that marvellous book.
+
+This page outlines a little about the activities we engage in and why we do them. We would love for you to join us in learning more about the Bible.
+
+The Bible teaches that the God of Heaven has a Plan and purpose with the Earth.
+
+Please visit our website for more details and information.
+
+For more information about joining Murray Bridge Christadelphians phone Barry on 0419 803 618
+
+## Upcoming club events
+
+<div data-club-events="murray-bridge-christadelphians"></div>
+
+```{=html}
+<script defer data-jpcc-events src="../assets/js/jpcc-events.js"></script>
+```

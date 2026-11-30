@@ -1,0 +1,117 @@
+[
+  {
+    "id": "8ball",
+    "name": "8 Ball Association",
+    "clubroom": "room-1",
+    "page": "clubs/8-Ball.qmd",
+    "events": [
+      {
+        "id": "club-meeting",
+        "title": "Meeting",
+        "frequency": "weekly",
+        "weekdays": [
+          "mon"
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "18:30",
+        "endTime": "22:00",
+        "location": "JPCC",
+        "roomId": "room-1",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "8ball"
+      }
+    ]
+  },
+  {
+    "id": "murray-bridge-christadelphians",
+    "name": "Murray Bridge Christadelphians",
+    "clubroom": "room-1",
+    "page": "clubs/Murray-Bridge-Christadelphians.qmd",
+    "events": [
+      {
+        "id": "thursday-meeting",
+        "title": "Meeting",
+        "frequency": "weekly",
+        "weekdays": [
+          "thu"
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "19:30",
+        "endTime": "22:00",
+        "location": "JPCC",
+        "roomId": "room-1",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "murray-bridge-christadelphians"
+      },
+      {
+        "id": "sunday-meeting",
+        "title": "Meeting",
+        "frequency": "weekly",
+        "weekdays": [
+          "sun"
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "08:00",
+        "endTime": "16:00",
+        "location": "JPCC",
+        "roomId": "room-1",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "murray-bridge-christadelphians"
+      }
+    ]
+  },
+  {
+    "id": "socgar",
+    "name": "Social Garden Group",
+    "clubroom": "club-1",
+    "page": "clubs/Social-Garden.qmd",
+    "events": [
+      {
+        "id": "club-meeting",
+        "title": "Meeting",
+        "frequency": "monthly",
+        "weekday": "fri",
+        "weeks": [
+          1
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "09:00",
+        "endTime": "12:00",
+        "location": "JPCC",
+        "roomId": "club-1",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "socgar"
+      }
+    ]
+  },
+  {
+    "id": "vk5alm",
+    "name": "Lower Murray Radio Club",
+    "clubroom": "club-2",
+    "page": "clubs/VK5ALM-radio-club.qmd",
+    "events": [
+      {
+        "id": "club-meeting",
+        "title": "Radio Club meeting",
+        "frequency": "monthly",
+        "weekday": "wed",
+        "weeks": [
+          2,
+          4
+        ],
+        "startDate": "2026-01-01",
+        "startTime": "19:00",
+        "endTime": "21:30",
+        "location": "JPCC",
+        "roomId": "club-2",
+        "skipDates": [],
+        "interval": 1,
+        "clubId": "vk5alm"
+      }
+    ]
+  }
+]

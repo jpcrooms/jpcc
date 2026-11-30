@@ -140,20 +140,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path, default=Path('mb-news.qmd'))
+    parser.add_argument('--github-output', type=Path, help='Report an expected skip to Actions without failing the step')
     args = parser.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
-    payload = json.loads(args.input.read_text())
-    # Print only a bounded, escaped research report, never raw model instructions.
-    checks = payload.get('sourceChecks', []) if isinstance(payload, dict) else []
-    if isinstance(checks, list):
-        for check in checks[:10]:
-            if isinstance(check, dict):
-                report = {key: str(check.get(key, ''))[:300] for key in ('url', 'status', 'note')}
-                print('Source check: ' + json.dumps(report, ensure_ascii=True), flush=True)
-    articles = validate(payload, now.date())
+    try:
+        payload = json.loads(args.input.read_text())
+        # Print only a bounded, escaped research report, never raw model instructions.
+        checks = payload.get('sourceChecks', []) if isinstance(payload, dict) else []
+        if isinstance(checks, list):
+            for check in checks[:10]:
+                if isinstance(check, dict):
+                    report = {key: str(check.get(key, ''))[:300] for key in ('url', 'status', 'note')}
+                    print('Source check: ' + json.dumps(report, ensure_ascii=True), flush=True)
+        articles = validate(payload, now.date())
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        if args.github_output is None:
+            raise
+        with args.github_output.open('a') as output:
+            output.write('ready=false\n')
+        print('News update skipped: ' + str(error))
+        return
     temporary = args.output.with_suffix('.qmd.tmp')
     temporary.write_text(render(articles, now), encoding='utf-8')
     temporary.replace(args.output)
+    if args.github_output is not None:
+        with args.github_output.open('a') as output:
+            output.write('ready=true\n')
     print(f'Validated {len(articles)} articles and updated {args.output}')
 
 

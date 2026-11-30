@@ -402,7 +402,9 @@ Invalid JSON, unavailable articles, empty results, expired credentials, failed
 validation or a failed render stop publication and preserve the live page. If
 commit succeeds but deployment fails, the repository contains the new page but
 the live site remains at its previous deployment; rerun after resolving the failure.
-Errors are visible in the Actions run logs. A source blocking automated access
+Errors are visible in the Actions run logs. Expected data rejections are reported
+as skipped updates, without a Python traceback. Publication requires the explicit
+`ready=true` validation output, not merely a successful validation step. A source blocking automated access
 will fail validation rather than publish unverified text. Checks confirm source
 excerpts and date bounds, not the accuracy of every AI paraphrase or that the
 model correctly identified the publication date; periodically review the digest.

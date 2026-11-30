@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      ready: ${{ steps.validate.outcome == 'success' && steps.research.outcome == 'success' }}
+      ready: ${{ steps.validate.outputs.ready == 'true' && steps.research.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -50,6 +50,7 @@ jobs:
             --allow-tool='url(https://murraybridge.news)' \
             --allow-tool='url(https://www.murraybridge.news)' \
             --allow-tool='url(https://www.murrayvalleystandard.com.au)' \
+            --allow-tool='url(https://murrayvalleystandard.com.au)' \
             --allow-tool='url(https://www.police.sa.gov.au)' \
             --allow-tool='url(https://pir.sa.gov.au)' \
             --allow-tool='url(https://www.landscape.sa.gov.au)' \
@@ -61,9 +62,9 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/validated-news"
-          python scripts/build-mb-news.py "$RUNNER_TEMP/mb-news.json" --output "$RUNNER_TEMP/validated-news/mb-news.qmd"
+          python scripts/build-mb-news.py "$RUNNER_TEMP/mb-news.json" --output "$RUNNER_TEMP/validated-news/mb-news.qmd" --github-output "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: steps.validate.outcome == 'success'
+        if: steps.validate.outputs.ready == 'true'
         with:
           name: validated-news
           path: ${{ runner.temp }}/validated-news/mb-news.qmd
@@ -71,7 +72,7 @@ jobs:
           if-no-files-found: error
 
       - name: Report skipped update
-        if: always() && (steps.research.outcome != 'success' || steps.validate.outcome != 'success')
+        if: always() && (steps.research.outcome != 'success' || steps.validate.outputs.ready != 'true')
         run: |
           echo '::warning::News update skipped. The existing page and published site have been left unchanged.'
           echo 'News update skipped: Copilot was unavailable or the output failed validation. No page was replaced, committed or published. The next daily run will try again.' >> "$GITHUB_STEP_SUMMARY"

@@ -113,6 +113,23 @@ class NewsTests(unittest.TestCase):
             self.assertEqual(page.read_text(), 'Existing page and original timestamp\n')
             self.assertFalse((directory / 'validated-news/mb-news.qmd').exists())
 
+    def test_actions_reports_insufficient_news_as_skip_without_replacing_page(self):
+        builder = Path(__file__).resolve().parents[1] / 'scripts/build-mb-news.py'
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            page = directory / 'mb-news.qmd'
+            page.write_text('Existing news and timestamp')
+            candidate = directory / 'result.json'
+            candidate.write_text('{"articles": []}')
+            output = directory / 'github-output'
+            result = subprocess.run([sys.executable, str(builder), str(candidate),
+                '--output', str(page), '--github-output', str(output)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(output.read_text(), 'ready=false\n')
+            self.assertIn('News update skipped', result.stdout)
+            self.assertNotIn('Traceback', result.stderr)
+            self.assertEqual(page.read_text(), 'Existing news and timestamp')
+
     def test_invalid_output_preserves_existing_page_and_timestamp(self):
         builder = Path(__file__).resolve().parents[1] / 'scripts/build-mb-news.py'
         with tempfile.TemporaryDirectory() as folder:

@@ -4,33 +4,38 @@ toc: true
 ---
 
 Headlines are pulled from public sources for Murray Bridge, South Australia.
-Last fetched **2026-11-30 08:26 UTC**. Follow the link for the full story.
+Last fetched **2026-12-06 22:03 UTC**. Follow the link for the full story.
 
 Club items stay on the [News](news.qmd) page.
 
 This digest is generated automatically with AI assistance from linked sources.
 
-## Council
+## Police
 
-- **2026-11-23 — [Christmas lights competition is ready to shine again in 2026](https://www.murraybridge.news/christmas-lights-competition-is-ready-to-shine-again-in-2026/)**
-  Murray Bridge residents, businesses and community groups can enter the council's Christmas lights competition, with nominations open until December 9.
+- **2026-12-03 — [Police expand search for missing man in Murray Bridge](https://www.murraybridge.news/police-expand-search-for-missing-man-in-murray-bridge/)**
+  Police opened a new search front for a man reported missing in Murray Bridge.
+
+- **2026-12-01 — [Murray Bridge man dies after house fire](https://www.murraybridge.news/murray-bridge-man-dies-after-house-fire/)**
+  A Murray Bridge resident died in hospital after a fire at his unit.
 
 ## Community and Events
 
-- **2026-11-27 — [Bridge sings out for carols](https://murrayvalleystandard.com.au/news/2026/11/27/bridge-sings-out-for-carols/)**
-  The annual Murray Bridge Christmas Carols are returning for the festive season, with the event planned at the Wharf precinct.
+- **2026-12-05 — [Outages will help coverage](https://murrayvalleystandard.com.au/news/2026/12/05/outages-will-help-coverage/)**
+  Telstra says it will upgrade Murray Bridge’s mobile base station to improve 4G and 5G capacity.
 
-- **2026-11-26 — [Community event will celebrate people living with a disability](https://www.murraybridge.news/community-event-will-celebrate-people-living-with-a-disability/)**
-  The council is inviting Murray Bridge residents to a free December 4 gathering celebrating inclusion and the contributions of people with disability.
+- **2026-12-03 — [Murray Bridge hospital helipad returns to service](https://www.murraybridge.news/murray-bridge-hospital-helipad-returns-to-service/)**
+  Murray Bridge’s hospital helipad has been certified for Medstar helicopter use, restoring a local emergency transport link.
 
-- **2026-11-26 — [River safety comes into focus as Murray Bridge Life Saving Club launches season](https://www.murraybridge.news/river-safety-comes-into-focus-as-murray-bridge-life-saving-club-launches-season/)**
-  The club's fifth summer season brings free try-out sessions and water-safety programs for children, teens and older residents.
+- **2026-12-01 — [Marchers shout no to domestic and family violence](https://www.murraybridge.news/marchers-shout-no-to-domestic-and-family-violence/)**
+  About 70 people gathered at Sturt Reserve for an event opposing domestic and family violence.
 
-- **2026-11-26 — [Photo gallery: Murray Bridge Christmas Pageant 2026](https://www.murraybridge.news/photo-gallery-murray-bridge-christmas-pageant-2026/)**
-  Thousands lined Murray Bridge streets for the annual Christmas pageant, as floats processed from Bridge Street to Sturt Reserve.
+## Business and Development
 
-## Environment
+- **2026-12-02 — [Get your engineering career on the fast track with Kennewell CNC Machining](https://www.murraybridge.news/get-your-engineering-career-on-the-fast-track-with-kennewell-cnc-machining/)**
+  A mechanical engineering student’s placement at Murray Bridge manufacturer Kennewell CNC Machining has involved electrical work, PLC and robot programming.
 
-- **2026-11-30 — [Prescribed burn gets underway at Monarto](https://www.murraybridge.news/prescribed-burn-gets-underway-at-monarto/)**
-  The service began an 18.6-hectare prescribed burn at Monarto Woodlands Conservation Park on November 30 to reduce bushfire fuel.
+## Sport
+
+- **2026-12-04 — [Rewarded at PB Classic](https://murrayvalleystandard.com.au/sport/2026/12/04/rewarded-at-pb-classic/)**
+  Murray Bridge Little Athletics sent a squad to South Australia’s first State PB Classic.
 

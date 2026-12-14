@@ -4,38 +4,33 @@ toc: true
 ---
 
 Headlines are pulled from public sources for Murray Bridge, South Australia.
-Last fetched **2026-12-06 22:03 UTC**. Follow the link for the full story.
+Last fetched **2026-12-14 09:33 UTC**. Follow the link for the full story.
 
 Club items stay on the [News](news.qmd) page.
 
 This digest is generated automatically with AI assistance from linked sources.
 
-## Police
-
-- **2026-12-03 — [Police expand search for missing man in Murray Bridge](https://www.murraybridge.news/police-expand-search-for-missing-man-in-murray-bridge/)**
-  Police opened a new search front for a man reported missing in Murray Bridge.
-
-- **2026-12-01 — [Murray Bridge man dies after house fire](https://www.murraybridge.news/murray-bridge-man-dies-after-house-fire/)**
-  A Murray Bridge resident died in hospital after a fire at his unit.
-
 ## Community and Events
 
-- **2026-12-05 — [Outages will help coverage](https://murrayvalleystandard.com.au/news/2026/12/05/outages-will-help-coverage/)**
-  Telstra says it will upgrade Murray Bridge’s mobile base station to improve 4G and 5G capacity.
+- **2026-12-14 — [Bike park’s huge first ride](https://murrayvalleystandard.com.au/news/2026/12/14/bike-parks-huge-first-ride/)**
+  Community members celebrated the opening of the new Murray Bridge Bike Park at Sturt Reserve.
+
+- **2026-12-14 — [Not feeling like yourself? Let’s talk about perimenopause](https://www.murraybridge.news/not-feeling-like-yourself-lets-talk-about-perimenopause/)**
+  Murray Bridge Medical Centre explains perimenopause symptoms and encourages people experiencing changes to discuss care and treatment options with a GP.
+
+- **2026-12-12 — [Riverfront set to sparkle](https://murrayvalleystandard.com.au/news/2026/12/12/riverfront-set-to-sparkle/)**
+  Fireworks are planned for the Murray Bridge riverfront on New Year’s Eve, with families, friends and visitors invited to celebrate.
 
 - **2026-12-03 — [Murray Bridge hospital helipad returns to service](https://www.murraybridge.news/murray-bridge-hospital-helipad-returns-to-service/)**
-  Murray Bridge’s hospital helipad has been certified for Medstar helicopter use, restoring a local emergency transport link.
-
-- **2026-12-01 — [Marchers shout no to domestic and family violence](https://www.murraybridge.news/marchers-shout-no-to-domestic-and-family-violence/)**
-  About 70 people gathered at Sturt Reserve for an event opposing domestic and family violence.
+  The hospital helipad has been certified for Medstar helicopter use, restoring a local option for transferring critically ill patients.
 
 ## Business and Development
 
-- **2026-12-02 — [Get your engineering career on the fast track with Kennewell CNC Machining](https://www.murraybridge.news/get-your-engineering-career-on-the-fast-track-with-kennewell-cnc-machining/)**
-  A mechanical engineering student’s placement at Murray Bridge manufacturer Kennewell CNC Machining has involved electrical work, PLC and robot programming.
+- **2026-12-14 — [Murray Bridge recycling centre destroyed by fire](https://www.murraybridge.news/murray-bridge-recycling-centre-destroyed-by-fire/)**
+  A Saturday blaze destroyed much of Murray Bridge Recycling on Thomas Street. The owners closed the bottle yard until further notice.
 
 ## Sport
 
-- **2026-12-04 — [Rewarded at PB Classic](https://murrayvalleystandard.com.au/sport/2026/12/04/rewarded-at-pb-classic/)**
-  Murray Bridge Little Athletics sent a squad to South Australia’s first State PB Classic.
+- **2026-12-10 — [Athletics action heats up](https://murrayvalleystandard.com.au/sport/2026/12/10/athletics-action-heats-up/)**
+  Murray Bridge Little Athletics reported a busy meet, with 129 personal bests recorded as the weather warmed.
 

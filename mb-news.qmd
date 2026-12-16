@@ -4,7 +4,7 @@ toc: true
 ---
 
 Headlines are pulled from public sources for Murray Bridge, South Australia.
-Last fetched **2026-12-14 09:33 UTC**. Follow the link for the full story.
+Last fetched **2026-12-16 09:32 UTC**. Follow the link for the full story.
 
 Club items stay on the [News](news.qmd) page.
 
@@ -12,25 +12,22 @@ This digest is generated automatically with AI assistance from linked sources.
 
 ## Community and Events
 
+- **2026-12-16 — [Pat Dycer turns 105](https://murrayvalleystandard.com.au/news/2026/12/16/pat-dycer-turns-105/)**
+  Long-time Murray Bridge resident and community member Pat Dycer celebrated her 105th birthday with family.
+
 - **2026-12-14 — [Bike park’s huge first ride](https://murrayvalleystandard.com.au/news/2026/12/14/bike-parks-huge-first-ride/)**
-  Community members celebrated the opening of the new Murray Bridge Bike Park at Sturt Reserve.
+  Community members celebrated the official opening of the Murray Bridge Bike Park at Sturt Reserve.
 
 - **2026-12-14 — [Not feeling like yourself? Let’s talk about perimenopause](https://www.murraybridge.news/not-feeling-like-yourself-lets-talk-about-perimenopause/)**
-  Murray Bridge Medical Centre explains perimenopause symptoms and encourages people experiencing changes to discuss care and treatment options with a GP.
-
-- **2026-12-12 — [Riverfront set to sparkle](https://murrayvalleystandard.com.au/news/2026/12/12/riverfront-set-to-sparkle/)**
-  Fireworks are planned for the Murray Bridge riverfront on New Year’s Eve, with families, friends and visitors invited to celebrate.
-
-- **2026-12-03 — [Murray Bridge hospital helipad returns to service](https://www.murraybridge.news/murray-bridge-hospital-helipad-returns-to-service/)**
-  The hospital helipad has been certified for Medstar helicopter use, restoring a local option for transferring critically ill patients.
+  Sponsored information from Murray Bridge Medical Centre outlines perimenopause symptoms and encourages women to discuss assessment, treatment and lifestyle support with a GP.
 
 ## Business and Development
 
 - **2026-12-14 — [Murray Bridge recycling centre destroyed by fire](https://www.murraybridge.news/murray-bridge-recycling-centre-destroyed-by-fire/)**
-  A Saturday blaze destroyed much of Murray Bridge Recycling on Thomas Street. The owners closed the bottle yard until further notice.
+  A Saturday fire destroyed much of Murray Bridge Recycling on Thomas Street. The owners closed the bottle yard until further notice.
 
 ## Sport
 
-- **2026-12-10 — [Athletics action heats up](https://murrayvalleystandard.com.au/sport/2026/12/10/athletics-action-heats-up/)**
-  Murray Bridge Little Athletics reported a busy meet, with 129 personal bests recorded as the weather warmed.
+- **2026-12-15 — [Aaron Graham fires on hot night at Murray Bridge Speedway](https://www.murraybridge.news/aaron-graham-fires-on-hot-night-at-murray-bridge-speedway/)**
+  Aaron Graham won the opening round of the Modified Sedan Series at Murray Bridge Speedway, finishing ahead of Brandon Elphick and Tony Hardy.
 

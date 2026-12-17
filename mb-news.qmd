@@ -4,7 +4,7 @@ toc: true
 ---
 
 Headlines are pulled from public sources for Murray Bridge, South Australia.
-Last fetched **2026-12-16 09:32 UTC**. Follow the link for the full story.
+Last fetched **2026-12-17 01:50 UTC**. Follow the link for the full story.
 
 Club items stay on the [News](news.qmd) page.
 
@@ -13,21 +13,30 @@ This digest is generated automatically with AI assistance from linked sources.
 ## Community and Events
 
 - **2026-12-16 — [Pat Dycer turns 105](https://murrayvalleystandard.com.au/news/2026/12/16/pat-dycer-turns-105/)**
-  Long-time Murray Bridge resident and community member Pat Dycer celebrated her 105th birthday with family.
-
-- **2026-12-14 — [Bike park’s huge first ride](https://murrayvalleystandard.com.au/news/2026/12/14/bike-parks-huge-first-ride/)**
-  Community members celebrated the official opening of the Murray Bridge Bike Park at Sturt Reserve.
+  Long-time Murray Bridge resident Pat Dycer celebrated her 105th birthday with family.
 
 - **2026-12-14 — [Not feeling like yourself? Let’s talk about perimenopause](https://www.murraybridge.news/not-feeling-like-yourself-lets-talk-about-perimenopause/)**
-  Sponsored information from Murray Bridge Medical Centre outlines perimenopause symptoms and encourages women to discuss assessment, treatment and lifestyle support with a GP.
+  A sponsored health feature from Murray Bridge Medical Centre describes perimenopause symptoms and encourages women to discuss GP care, treatment and lifestyle support.
+
+- **2026-12-14 — [Meals on Wheels celebrates outgoing volunteer Lynette Juergens](https://www.murraybridge.news/meals-on-wheels-celebrates-outgoing-volunteer-lynette-juergens/)**
+  The Murray Bridge Meals on Wheels branch farewelled a committee member at its 2026 Christmas function.
+
+- **2026-12-14 — [Bike park’s huge first ride](https://murrayvalleystandard.com.au/news/2026/12/14/bike-parks-huge-first-ride/)**
+  Community members celebrated the opening of the Murray Bridge Bike Park at Sturt Reserve.
 
 ## Business and Development
 
+- **2026-12-16 — [Price drops are cause for optimism among Murraylands home buyers](https://www.murraybridge.news/price-drops-are-cause-for-optimism-among-murraylands-home-buyers/)**
+  A sponsored market outlook cites 7.6% rental growth in Murray Bridge and suggests easing prices may create buying opportunities.
+
 - **2026-12-14 — [Murray Bridge recycling centre destroyed by fire](https://www.murraybridge.news/murray-bridge-recycling-centre-destroyed-by-fire/)**
-  A Saturday fire destroyed much of Murray Bridge Recycling on Thomas Street. The owners closed the bottle yard until further notice.
+  A fire destroyed much of Murray Bridge Recycling’s premises on Thomas Street, and the owners closed the bottle yard until further notice.
 
 ## Sport
 
+- **2026-12-15 — [Seniors tennis event goes ahead despite the heat](https://www.murraybridge.news/seniors-tennis-event-goes-ahead-despite-the-heat/)**
+  Murray Bridge and district seniors tennis players held their December event as a twilight meeting despite the heat.
+
 - **2026-12-15 — [Aaron Graham fires on hot night at Murray Bridge Speedway](https://www.murraybridge.news/aaron-graham-fires-on-hot-night-at-murray-bridge-speedway/)**
-  Aaron Graham won the opening round of the Modified Sedan Series at Murray Bridge Speedway, finishing ahead of Brandon Elphick and Tony Hardy.
+  Aaron Graham won the opening round of the Modified Sedan Series at Murray Bridge Speedway, ahead of Brandon Elphick and Tony Hardy.
 

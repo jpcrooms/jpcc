@@ -4,7 +4,7 @@ toc: true
 ---
 
 Headlines are pulled from public sources for Murray Bridge, South Australia.
-Last fetched **2026-12-19 00:36 UTC**. Follow the link for the full story.
+Last fetched **2026-12-19 23:55 UTC**. Follow the link for the full story.
 
 Club items stay on the [News](news.qmd) page.
 
@@ -12,28 +12,23 @@ This digest is generated automatically with AI assistance from linked sources.
 
 ## Community and Events
 
-- **2026-12-17 — [Markets make their return](https://murrayvalleystandard.com.au/news/2026/12/17/markets-make-their-return/)**
-  Community markets are set to return to Murray Bridge, giving local artisans, growers and stallholders a platform.
+- **2026-12-19 — [Volunteers make an impact](https://murrayvalleystandard.com.au/news/2026/12/19/volunteers-make-an-impact/)**
+  Thirty volunteers were recognised for their dedication to the Murray Bridge community.
 
-- **2026-12-16 — [Pat Dycer turns 105](https://murrayvalleystandard.com.au/news/2026/12/16/pat-dycer-turns-105/)**
-  Long-time Murray Bridge resident Pat Dycer celebrated her 105th birthday with family.
+- **2026-12-19 — [Celebration of inclusion](https://murrayvalleystandard.com.au/news/2026/12/19/celebration-of-inclusion/)**
+  More than 500 people gathered in Murray Bridge for International Day of People with Disability, celebrating inclusion and community connection.
 
-## Business and Development
+- **2026-12-17 — [Things to do in the Murraylands: December 17, 2026-January 14, 2027](https://www.murraybridge.news/things-to-do-in-the-murraylands-christmas-new-year-2026-27/)**
+  The holiday events guide includes a family-friendly New Year's Eve gathering at Sturt Reserve, with food trucks and music.
 
-- **2026-12-16 — [Price drops are cause for optimism among Murraylands home buyers](https://www.murraybridge.news/price-drops-are-cause-for-optimism-among-murraylands-home-buyers/)**
-  A sponsored market outlook says Murray Bridge rents rose 7.6%, placing the city among South Australia's top ten locations for rental growth.
-
-- **2026-12-14 — [Murray Bridge recycling centre destroyed by fire](https://www.murraybridge.news/murray-bridge-recycling-centre-destroyed-by-fire/)**
-  A fire at a Thomas Street recycling depot destroyed much of the business premises, leaving its Murray Bridge owners devastated.
+- **2026-12-16 — [Food relief charity faces closure unless it finds more funds](https://www.murraybridge.news/food-relief-charity-faces-closure-unless-it-finds-more-funds/)**
+  Teen Challenge Murray Bridge may lose its Marchand Street premises without new funding, putting its emergency food relief and other support at risk.
 
 ## Sport
-
-- **2026-12-18 — [Athletes jump into summer](https://murrayvalleystandard.com.au/sport/2026/12/18/athletes-jump-into-summer/)**
-  Murray Bridge Little Athletics held its 11th seasonal meet, with 44 athletes completing events ahead of summer.
 
 - **2026-12-15 — [Seniors tennis event goes ahead despite the heat](https://www.murraybridge.news/seniors-tennis-event-goes-ahead-despite-the-heat/)**
   Murray Bridge and district seniors tennis players held their December event as a twilight meeting despite the weekend heat.
 
 - **2026-12-15 — [Aaron Graham fires on hot night at Murray Bridge Speedway](https://www.murraybridge.news/aaron-graham-fires-on-hot-night-at-murray-bridge-speedway/)**
-  Aaron Graham won the opening Modified Sedan Series round at Murray Bridge Speedway.
+  Mildura's Aaron Graham won the opening Modified Sedan Series round at Murray Bridge Speedway.
 

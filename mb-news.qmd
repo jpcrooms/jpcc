@@ -4,35 +4,35 @@ toc: true
 ---
 
 Headlines are pulled from public sources for Murray Bridge, South Australia.
-Last fetched **2026-12-21 00:27 UTC**. Follow the link for the full story.
+Last fetched **2026-12-23 01:27 UTC**. Follow the link for the full story.
 
 Club items stay on the [News](news.qmd) page.
 
 This digest is generated automatically with AI assistance from linked sources.
 
+## Council
+
+- **2026-12-23 — [Call for funding reform](https://murrayvalleystandard.com.au/news/2026/12/23/call-for-funding-reform/)**
+  Murray Bridge council leaders welcomed recommendations to reform local-government funding, highlighting the need for greater financial certainty for the community.
+
 ## Police
 
 - **2026-12-20 — [Driver wanted after hit-and-run in Murray Bridge](https://www.murraybridge.news/driver-wanted-after-hit-and-run-in-murray-bridge/)**
-  Police are investigating a reported hit-and-run on Potter Avenue after a pedestrian was taken to hospital in a serious but stable condition. Police said the driver may have struck him deliberately.
+  Police are seeking the driver of a white Holden sedan after a pedestrian was reportedly hit on Potter Avenue early on December 20. The man was taken to hospital in a serious but stable condition.
 
 ## Community and Events
 
-- **2026-12-17 — [Things to do in the Murraylands: December 17, 2026-January 14, 2027](https://www.murraybridge.news/things-to-do-in-the-murraylands-christmas-new-year-2026-27/)**
-  The holiday guide lists a family-friendly New Year's Eve at Sturt Reserve, with food trucks and music, illuminated rail bridge and fireworks scheduled for 9:30pm.
-
 - **2026-12-16 — [Food relief charity faces closure unless it finds more funds](https://www.murraybridge.news/food-relief-charity-faces-closure-unless-it-finds-more-funds/)**
-  Teen Challenge Murray Bridge may lose its Marchand Street premises unless it secures funding by the end of December, putting its emergency food relief and other support at risk.
-
-- **2026-12-14 — [Not feeling like yourself? Let's talk about perimenopause](https://www.murraybridge.news/not-feeling-like-yourself-lets-talk-about-perimenopause/)**
-  A doctor at Murray Bridge Medical Centre describes common perimenopause effects and encourages women experiencing symptoms to speak with a GP about care and treatment options.
-
-## Business and Development
+  Teen Challenge Murray Bridge may have to leave its Marchand Street premises when its lease ends in December unless it secures funding. The charity provides emergency food relief and other support for young people in crisis.
 
 - **2026-12-14 — [Murray Bridge recycling centre destroyed by fire](https://www.murraybridge.news/murray-bridge-recycling-centre-destroyed-by-fire/)**
-  A fire destroyed much of Murray Bridge Recycling's Thomas Street premises. The owners closed the bottle yard while hoping to continue cardboard and other waste collections.
+  A fire destroyed much of the Murray Bridge Recycling premises on Thomas Street. The owners announced the bottle yard would close until further notice, while hoping to continue collecting cardboard and other waste.
 
 ## Sport
 
-- **2026-12-18 — [Athletes jump into summer](https://murrayvalleystandard.com.au/sport/2026/12/18/athletes-jump-into-summer/)**
-  Murray Bridge Little Athletics held its 11th meet of the season, with 44 athletes completing their events before the summer heat set in.
+- **2026-12-15 — [Seniors tennis event goes ahead despite the heat](https://www.murraybridge.news/seniors-tennis-event-goes-ahead-despite-the-heat/)**
+  Murray Bridge and district seniors tennis players held their December event as a twilight meeting despite the heat. The gathering included a clubroom meal and the presentation of season awards.
+
+- **2026-12-15 — [Aaron Graham fires on hot night at Murray Bridge Speedway](https://www.murraybridge.news/aaron-graham-fires-on-hot-night-at-murray-bridge-speedway/)**
+  Mildura’s Aaron Graham won the opening round of the Modified Sedan Series at Murray Bridge Speedway. The meeting also featured speedcars, V6 and wingless sprints, and modlites.
 

@@ -4,7 +4,7 @@ toc: true
 ---
 
 Headlines are pulled from public sources for Murray Bridge, South Australia.
-Last fetched **2026-12-23 01:27 UTC**. Follow the link for the full story.
+Last fetched **2026-12-25 01:25 UTC**. Follow the link for the full story.
 
 Club items stay on the [News](news.qmd) page.
 
@@ -12,27 +12,38 @@ This digest is generated automatically with AI assistance from linked sources.
 
 ## Council
 
-- **2026-12-23 — [Call for funding reform](https://murrayvalleystandard.com.au/news/2026/12/23/call-for-funding-reform/)**
-  Murray Bridge council leaders welcomed recommendations to reform local-government funding, highlighting the need for greater financial certainty for the community.
+- **2026-12-15 — [Lerwin Community Fund will share \$3.45 million windfall across generations](https://www.murraybridge.news/lerwin-community-fund-will-share-3-45-million-windfall-across-generations/)**
+  Murray Bridge council plans an independently overseen community fund using proceeds from its Lerwin Nursing Home sale, with local residents set to benefit from 2027.
 
 ## Police
 
+- **2026-12-22 — [Scam hotspot sparks alert](https://murrayvalleystandard.com.au/news/2026/12/22/scam-hotspot-sparks-alert/)**
+  Murray Bridge police urged residents to stay alert to scams in the lead-up to Christmas.
+
 - **2026-12-20 — [Driver wanted after hit-and-run in Murray Bridge](https://www.murraybridge.news/driver-wanted-after-hit-and-run-in-murray-bridge/)**
-  Police are seeking the driver of a white Holden sedan after a pedestrian was reportedly hit on Potter Avenue early on December 20. The man was taken to hospital in a serious but stable condition.
+  Police are seeking the driver of a white Holden after a pedestrian was hit on Potter Avenue early on December 20. The man was taken to hospital in serious but stable condition.
 
 ## Community and Events
 
 - **2026-12-16 — [Food relief charity faces closure unless it finds more funds](https://www.murraybridge.news/food-relief-charity-faces-closure-unless-it-finds-more-funds/)**
-  Teen Challenge Murray Bridge may have to leave its Marchand Street premises when its lease ends in December unless it secures funding. The charity provides emergency food relief and other support for young people in crisis.
+  Teen Challenge may lose its Marchand Street premises when its lease ends unless it secures new funding, putting its emergency food relief and youth support at risk.
 
 - **2026-12-14 — [Murray Bridge recycling centre destroyed by fire](https://www.murraybridge.news/murray-bridge-recycling-centre-destroyed-by-fire/)**
-  A fire destroyed much of the Murray Bridge Recycling premises on Thomas Street. The owners announced the bottle yard would close until further notice, while hoping to continue collecting cardboard and other waste.
+  A fire destroyed the main building at the Thomas Street depot. The bottle yard is closed while its owners hope to continue collecting cardboard and other waste.
+
+## Business and Development
+
+- **2026-12-24 — [Sweet future for industry](https://murrayvalleystandard.com.au/news/2026/12/24/sweet-future-for-industry/)**
+  Golden North has opened its new Murray Bridge factory, with the company reporting more than 100 ongoing jobs.
+
+- **2026-12-23 — [Copper search gains pace](https://murrayvalleystandard.com.au/news/2026/12/23/copper-search-gains-pace/)**
+  A \$350,000 state grant will accelerate Kantra Copper’s exploration activities east of Murray Bridge.
 
 ## Sport
 
 - **2026-12-15 — [Seniors tennis event goes ahead despite the heat](https://www.murraybridge.news/seniors-tennis-event-goes-ahead-despite-the-heat/)**
-  Murray Bridge and district seniors tennis players held their December event as a twilight meeting despite the heat. The gathering included a clubroom meal and the presentation of season awards.
+  Seniors held their December tennis event at twilight during hot weather, with a Christmas-themed gathering, clubroom meal and trophy presentations at Sturt Reserve.
 
 - **2026-12-15 — [Aaron Graham fires on hot night at Murray Bridge Speedway](https://www.murraybridge.news/aaron-graham-fires-on-hot-night-at-murray-bridge-speedway/)**
-  Mildura’s Aaron Graham won the opening round of the Modified Sedan Series at Murray Bridge Speedway. The meeting also featured speedcars, V6 and wingless sprints, and modlites.
+  Aaron Graham won the Modified Sedan Series round-one finale at Murray Bridge Speedway, finishing ahead of Brandon Elphick and Tony Hardy.
 
